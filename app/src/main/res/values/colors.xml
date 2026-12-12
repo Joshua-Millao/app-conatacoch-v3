@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta Conatacoch (propuesta de mejora) -->
+    <color name="brand_negro">#111111</color>
+    <color name="brand_amarillo">#FFC800</color>
+    <color name="brand_blanco">#FFFFFF</color>
+    <color name="brand_fondo">#F2F3F5</color>
+    <color name="brand_rojo">#D32F2F</color>
+    <color name="brand_verde">#2E7D32</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,5117 @@
+﻿==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\build.gradle.kts ====================
+plugins {
+    alias(libs.plugins.android.application) apply false
+    id("com.google.gms.google-services") version "4.4.2" apply false
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.1.10" apply false
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\settings.gradle.kts ====================
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "ConatacochViews"
+include(":app")
+ 
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\gradle.properties ====================
+# Project-wide Gradle settings.
+# IDE (e.g. Android Studio) users:
+# Gradle settings configured through the IDE *will override*
+# any settings specified in this file.
+# For more details on how to configure your build environment visit
+# http://www.gradle.org/docs/current/userguide/build_environment.html
+# Specifies the JVM arguments used for the daemon process.
+# The setting is particularly useful for tweaking memory settings.
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+# When configured, Gradle will run in incubating parallel mode.
+# This option should only be used with decoupled projects. For more details, visit
+# https://developer.android.com/r/tools/gradle-multi-project-decoupled-projects
+# org.gradle.parallel=true
+# When enabled, the Configuration Cache allows Gradle to skip the configuration
+# phase entirely if nothing that affects the build configuration (such as build scripts)
+# has changed. Additionally, Gradle applies performance optimizations to task execution.
+org.gradle.configuration-cache=true
+# Kotlin code style for this project: "official" or "obsolete":
+kotlin.code.style=official
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\gradle\libs.versions.toml ====================
+[versions]
+agp = "9.5.3"
+coreKtx = "1.19.1"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+appcompat = "1.8.0"
+material = "1.14.0"
+activityKtx = "1.13.0"
+constraintlayout = "2.2.2"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\build.gradle.kts ====================
+plugins {
+    alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
+    id("org.jetbrains.kotlin.plugin.serialization")
+}
+
+android {
+    namespace = "cl.example.conatacoch"
+    compileSdk {
+        version = release(37)
+    }
+
+    defaultConfig {
+        applicationId = "cl.example.conatacoch"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", "\"http://127.0.0.1:8000/api/\"")
+        }
+        release {
+            buildConfigField("String", "BASE_URL", "\"https://TU-SERVIDOR.cl/api/\"")
+            optimization {
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.material)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
+
+    // Red (Retrofit + Gson + OkHttp)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+    // Coroutines para Activities (lifecycleScope, repeatOnLifecycle)
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+
+    // Almacenamiento cifrado de sesiÃ³n
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-dataconnect")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+}
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\AndroidManifest.xml ====================
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ConatacochViews">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ConductorActivity" android:exported="false" />
+        <activity android:name=".PasajeroActivity" android:exported="false" />
+        <activity android:name=".RegistroActivity" android:exported="false" />
+        <activity android:name=".ConductorSetupActivity" android:exported="false" />
+    </application>
+
+</manifest>
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\ConductorActivity.kt ====================
+package cl.example.conatacoch
+
+import android.Manifest
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import cl.example.conatacoch.data.EstadoIn
+import cl.example.conatacoch.data.MapaHelper
+import cl.example.conatacoch.data.MarcadorMapa
+import cl.example.conatacoch.data.PagoIn
+import cl.example.conatacoch.data.Perfil
+import cl.example.conatacoch.data.Red
+import cl.example.conatacoch.data.Res
+import cl.example.conatacoch.data.Reserva
+import cl.example.conatacoch.data.UbicacionHelper
+import cl.example.conatacoch.data.Vehiculo
+import cl.example.conatacoch.data.formatearPesos
+import cl.example.conatacoch.data.seguro
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.osmdroid.views.MapView
+import java.util.UUID
+
+class ConductorActivity : AppCompatActivity() {
+
+    private var perfil: Perfil? = null
+    private var vehiculo: Vehiculo? = null
+    private var pedidos: List<Reserva> = emptyList()
+    private var documentosCount = 0
+    private var actualizandoUi = false
+    private var mapaCentrado = false
+
+    private lateinit var ubicacion: UbicacionHelper
+    private lateinit var mapConductor: MapView
+    private lateinit var tvAviso: TextView
+    private lateinit var llPanelCupos: LinearLayout
+    private lateinit var tvInfoVehiculo: TextView
+    private lateinit var tvEstadoLinea: TextView
+    private lateinit var swEnLinea: Switch
+    private lateinit var tvCupos: TextView
+    private lateinit var swMaletero: Switch
+    private lateinit var llPedidos: LinearLayout
+    private lateinit var tvError: TextView
+
+    private val pedirPermisoGps = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        if (ubicacion.tienePermiso()) {
+            ubicacion.iniciar { alRecibirGps() }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Red.init(applicationContext)
+        MapaHelper.init(applicationContext)
+        ubicacion = UbicacionHelper(this)
+        setContentView(R.layout.activity_conductor)
+
+        mapConductor = findViewById(R.id.mapConductor)
+        tvAviso = findViewById(R.id.tvAvisoConductor)
+        llPanelCupos = findViewById(R.id.llPanelCupos)
+        tvInfoVehiculo = findViewById(R.id.tvInfoVehiculo)
+        tvEstadoLinea = findViewById(R.id.tvEstadoLinea)
+        swEnLinea = findViewById(R.id.swEnLinea)
+        tvCupos = findViewById(R.id.tvCupos)
+        swMaletero = findViewById(R.id.swMaletero)
+        llPedidos = findViewById(R.id.llPedidos)
+        tvError = findViewById(R.id.tvErrorConductor)
+
+        MapaHelper.configurar(mapConductor, ubicacion.coordenadas())
+        findViewById<Button>(R.id.btnCentrarConductor).setOnClickListener {
+            val c = ubicacion.coordenadas()
+            if (c != null) {
+                MapaHelper.centrar(mapConductor, c.first, c.second)
+            } else {
+                Toast.makeText(this, "Esperando seÃ±al GPS...", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        if (!ubicacion.tienePermiso()) {
+            pedirPermisoGps.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        }
+
+        findViewById<Button>(R.id.btnSalirConductor).setOnClickListener {
+            Red.sesion.cerrar()
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
+
+        findViewById<Button>(R.id.btnGestionarVehiculo).setOnClickListener {
+            startActivity(Intent(this, ConductorSetupActivity::class.java))
+        }
+
+        swEnLinea.setOnCheckedChangeListener { _, isChecked ->
+            if (actualizandoUi) return@setOnCheckedChangeListener
+            if (isChecked && !ubicacion.tieneGpsReal) {
+                Toast.makeText(
+                    this,
+                    "Sin GPS: los pasajeros no verÃ¡n tu ubicaciÃ³n hasta que se active.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            enviarEstado(conUbicacion(EstadoIn(enLinea = isChecked)))
+        }
+
+        swMaletero.setOnCheckedChangeListener { _, isChecked ->
+            if (!actualizandoUi) enviarEstado(EstadoIn(maletero = isChecked))
+        }
+
+        findViewById<Button>(R.id.btnMenos).setOnClickListener {
+            val v = vehiculo ?: return@setOnClickListener
+            val nuevo = (v.cuposLibres - 1).coerceIn(0, v.capacidad ?: 4)
+            enviarEstado(EstadoIn(cuposLibres = nuevo))
+        }
+
+        findViewById<Button>(R.id.btnMas).setOnClickListener {
+            val v = vehiculo ?: return@setOnClickListener
+            val nuevo = (v.cuposLibres + 1).coerceIn(0, v.capacidad ?: 4)
+            enviarEstado(EstadoIn(cuposLibres = nuevo))
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    refrescar()
+                    delay(5000)
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapConductor.onResume()
+        ubicacion.iniciar { alRecibirGps() }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        mapConductor.onPause()
+        ubicacion.detener()
+    }
+
+    /** Agrega coordenadas reales solo si existen; nunca valores por defecto. */
+    private fun conUbicacion(base: EstadoIn): EstadoIn {
+        val c = ubicacion.coordenadas() ?: return base
+        return base.copy(lat = c.first, lon = c.second)
+    }
+
+    private fun alRecibirGps() {
+        pintar()
+        if (perfil?.estadoValidacion == "VALIDADO" && vehiculo?.enLinea == true) {
+            lifecycleScope.launch { enviarUbicacion() }
+        }
+    }
+
+    private suspend fun enviarUbicacion() {
+        val c = ubicacion.coordenadas() ?: return
+        when (val r = seguro { Red.api.estado(EstadoIn(lat = c.first, lon = c.second)) }) {
+            is Res.Ok -> tvError.text = ""
+            is Res.Error -> tvError.text = r.msg
+        }
+    }
+
+    private suspend fun refrescar() {
+        (seguro { Red.api.yo() } as? Res.Ok)?.let { perfil = it.v }
+        (seguro { Red.api.miVehiculo() } as? Res.Ok)?.let { vehiculo = it.v }
+        (seguro { Red.api.misDocumentos() } as? Res.Ok)?.let { documentosCount = it.v.size }
+        if (perfil?.estadoValidacion == "VALIDADO") {
+            if (vehiculo?.enLinea == true) enviarUbicacion()
+            (seguro { Red.api.pedidos() } as? Res.Ok)?.let { pedidos = it.v }
+        }
+        pintar()
+    }
+
+    private fun enviarEstado(estado: EstadoIn) {
+        lifecycleScope.launch {
+            when (val r = seguro { Red.api.estado(estado) }) {
+                is Res.Ok -> {
+                    tvError.text = ""
+                    refrescar()
+                }
+                is Res.Error -> tvError.text = r.msg
+            }
+        }
+    }
+
+    private fun actualizarMapa() {
+        val coords = ubicacion.coordenadas()
+        val estado = if (vehiculo?.enLinea == true) "En lÃ­nea" else "Fuera de lÃ­nea"
+        val marcadoresPasajeros = pedidos.mapNotNull { r ->
+            if (r.origenLat != null && r.origenLon != null) {
+                MarcadorMapa(
+                    lat = r.origenLat,
+                    lon = r.origenLon,
+                    titulo = "Pasajero Â· ${r.asientos} asiento(s)",
+                    detalle = "Destino: ${r.destino}",
+                    iconoRes = R.drawable.pin_usuario
+                )
+            } else null
+        }
+
+        MapaHelper.actualizarMarcadores(
+            map = mapConductor,
+            miUbicacion = coords,
+            miTitulo = "Mi colectivo ($estado)",
+            miIconoRes = R.drawable.pin_colectivo,
+            autos = marcadoresPasajeros
+        )
+        if (!mapaCentrado && coords != null) {
+            MapaHelper.centrar(mapConductor, coords.first, coords.second)
+            mapaCentrado = true
+        }
+    }
+
+    private fun confirmar(titulo: String, mensaje: String, accion: String, alConfirmar: () -> Unit) {
+        AlertDialog.Builder(this)
+            .setTitle(titulo)
+            .setMessage(mensaje)
+            .setPositiveButton(accion) { _, _ -> alConfirmar() }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun finalizarViaje(r: Reserva) {
+        lifecycleScope.launch {
+            when (val res = seguro { Red.api.finalizar(r.id) }) {
+                is Res.Ok -> tvError.text = ""
+                is Res.Error -> tvError.text = res.msg
+            }
+            refrescar()
+        }
+    }
+
+    private fun registrarEfectivo(r: Reserva) {
+        lifecycleScope.launch {
+            when (val res = seguro {
+                Red.api.pagar(r.id, PagoIn("EFECTIVO", UUID.randomUUID().toString()))
+            }) {
+                is Res.Ok -> tvError.text = ""
+                is Res.Error -> tvError.text = res.msg
+            }
+            refrescar()
+        }
+    }
+
+    private fun pintar() {
+        val p = perfil
+        val v = vehiculo
+
+        if (p == null) {
+            tvAviso.visibility = View.VISIBLE
+            tvAviso.text = "Cargando perfil..."
+            llPanelCupos.visibility = View.GONE
+            return
+        }
+
+        if (v?.patente == null) {
+            tvAviso.visibility = View.VISIBLE
+            tvAviso.text = "AÃºn no tienes vehÃ­culo registrado.\nDocumentos cargados: $documentosCount"
+            llPanelCupos.visibility = View.GONE
+            return
+        }
+
+        when (p.estadoValidacion) {
+            "PENDIENTE" -> {
+                tvAviso.visibility = View.VISIBLE
+                tvAviso.text = "VehÃ­culo: ${v.patente} (${v.modelo ?: ""})\n" +
+                        "Documentos cargados: $documentosCount\n\n" +
+                        "Tu cuenta estÃ¡ en revisiÃ³n por un administrador."
+                llPanelCupos.visibility = View.GONE
+                return
+            }
+            "RECHAZADO" -> {
+                tvAviso.visibility = View.VISIBLE
+                tvAviso.text = "Cuenta rechazada: ${p.motivoRechazo ?: ""}\n" +
+                        "VehÃ­culo: ${v.patente} Â· Documentos cargados: $documentosCount"
+                llPanelCupos.visibility = View.GONE
+                return
+            }
+        }
+
+        tvAviso.visibility = View.GONE
+        llPanelCupos.visibility = View.VISIBLE
+
+        val gpsTexto = if (ubicacion.tieneGpsReal) {
+            "GPS activo (${"%.4f".format(ubicacion.lat)}, ${"%.4f".format(ubicacion.lon)})"
+        } else {
+            "GPS en espera"
+        }
+
+        actualizandoUi = true
+        tvInfoVehiculo.text = "${p.nombre} Â· ${v.patente} (${v.modelo ?: ""})\nDocs: $documentosCount Â· $gpsTexto"
+        tvEstadoLinea.text = if (v.enLinea) "En lÃ­nea" else "Fuera de lÃ­nea"
+        swEnLinea.isChecked = v.enLinea
+        tvCupos.text = v.cuposLibres.toString()
+        swMaletero.isChecked = v.maletero
+        actualizandoUi = false
+
+        actualizarMapa()
+
+        llPedidos.removeAllViews()
+        if (pedidos.isEmpty()) {
+            llPedidos.addView(TextView(this).apply { text = "No hay reservas activas en este momento." })
+            return
+        }
+
+        val colorTarjeta = ContextCompat.getColor(this, R.color.brand_blanco)
+        val colorTexto = ContextCompat.getColor(this, R.color.brand_negro)
+        val colorRojo = ContextCompat.getColor(this, R.color.brand_rojo)
+
+        pedidos.forEach { r ->
+            val tarjeta = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(colorTarjeta)
+                setPadding(28, 24, 28, 24)
+                val params = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                params.bottomMargin = 20
+                layoutParams = params
+            }
+
+            tarjeta.addView(TextView(this).apply {
+                text = "Destino: ${r.destino}"
+                textSize = 16f
+                setTextColor(colorTexto)
+            })
+            tarjeta.addView(TextView(this).apply {
+                text = "Asientos: ${r.asientos} Â· Monto: ${formatearPesos(r.monto)} " +
+                        if (r.pagada) "(Pagado)" else "(Por cobrar)"
+                setTextColor(colorTexto)
+            })
+
+            val botones = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, 16, 0, 0)
+            }
+
+            botones.addView(Button(this).apply {
+                text = "Finalizar"
+                setOnClickListener {
+                    confirmar(
+                        "Finalizar viaje",
+                        "Â¿Confirmas que llegaste al destino (${r.destino})?",
+                        "Finalizar"
+                    ) { finalizarViaje(r) }
+                }
+            })
+
+            if (!r.pagada) {
+                botones.addView(Button(this).apply {
+                    text = "CobrÃ© efectivo"
+                    setOnClickListener {
+                        confirmar(
+                            "Registrar cobro",
+                            "Â¿Confirmas que recibiste ${formatearPesos(r.monto)} en efectivo?",
+                            "Confirmar cobro"
+                        ) { registrarEfectivo(r) }
+                    }
+                })
+            }
+
+            tarjeta.addView(botones)
+
+            tarjeta.addView(Button(this).apply {
+                text = "ALERTA SOS"
+                setTextColor(android.graphics.Color.WHITE)
+                backgroundTintList = ColorStateList.valueOf(colorRojo)
+                val params = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                params.topMargin = 12
+                layoutParams = params
+                setOnClickListener {
+                    Sos.confirmar(
+                        context = this@ConductorActivity,
+                        scope = lifecycleScope,
+                        ubicacion = ubicacion,
+                        reservaId = r.id,
+                        descripcion = "la reserva #${r.id} (${r.destino})",
+                        onError = { tvError.text = it }
+                    )
+                }
+            })
+
+            llPedidos.addView(tarjeta)
+        }
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\ConductorSetupActivity.kt ====================
+package cl.example.conatacoch
+
+import android.graphics.Color
+import android.net.Uri
+import android.os.Bundle
+import android.provider.OpenableColumns
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import cl.example.conatacoch.data.Red
+import cl.example.conatacoch.data.Res
+import cl.example.conatacoch.data.VehiculoIn
+import cl.example.conatacoch.data.seguro
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
+
+class ConductorSetupActivity : AppCompatActivity() {
+
+    private var archivoUri: Uri? = null
+    private var nombreArchivo: String = ""
+
+    private lateinit var etPatente: EditText
+    private lateinit var etModelo: EditText
+    private lateinit var etCapacidad: EditText
+    private lateinit var tvEstadoVehiculo: TextView
+    private lateinit var tvArchivoSeleccionado: TextView
+    private lateinit var tvEstadoDocumento: TextView
+    private lateinit var tvDocsSubidos: TextView
+
+    private val selectorArchivo = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            archivoUri = uri
+            nombreArchivo = obtenerNombreArchivo(uri)
+            tvArchivoSeleccionado.text = "Seleccionado: $nombreArchivo"
+            tvEstadoDocumento.text = ""
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Red.init(applicationContext)
+        setContentView(R.layout.activity_conductor_setup)
+
+        etPatente = findViewById(R.id.etPatente)
+        etModelo = findViewById(R.id.etModelo)
+        etCapacidad = findViewById(R.id.etCapacidad)
+        val btnGuardarVehiculo = findViewById<Button>(R.id.btnGuardarVehiculo)
+        tvEstadoVehiculo = findViewById(R.id.tvEstadoVehiculo)
+
+        val spTipo = findViewById<Spinner>(R.id.spTipoDocumento)
+        val btnElegirArchivo = findViewById<Button>(R.id.btnElegirArchivo)
+        val btnSubirDocumento = findViewById<Button>(R.id.btnSubirDocumento)
+        tvArchivoSeleccionado = findViewById(R.id.tvArchivoSeleccionado)
+        tvEstadoDocumento = findViewById(R.id.tvEstadoDocumento)
+        tvDocsSubidos = findViewById(R.id.tvDocsSubidos)
+
+        findViewById<Button>(R.id.btnVolverConductor).setOnClickListener { finish() }
+
+        val tiposDocumento = listOf(
+            "LICENCIA_CONDUCIR",
+            "PERMISO_CIRCULACION",
+            "REVISION_TECNICA",
+            "SOAP"
+        )
+        spTipo.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_dropdown_item,
+            tiposDocumento
+        )
+
+        lifecycleScope.launch { cargarDatosDesdeServidor() }
+
+        btnGuardarVehiculo.setOnClickListener {
+            val patente = etPatente.text.toString().trim().uppercase()
+            val modelo = etModelo.text.toString().trim()
+            val capacidad = etCapacidad.text.toString().toIntOrNull() ?: 0
+
+            if (patente.length < 6 || modelo.isBlank() || capacidad !in 1..8) {
+                tvEstadoVehiculo.setTextColor(Color.RED)
+                tvEstadoVehiculo.text = "Completa patente (mÃ­n. 6 caracteres), modelo y capacidad (1 a 8)"
+                return@setOnClickListener
+            }
+
+            btnGuardarVehiculo.isEnabled = false
+            tvEstadoVehiculo.setTextColor(Color.DKGRAY)
+            tvEstadoVehiculo.text = "Guardando vehÃ­culo..."
+
+            lifecycleScope.launch {
+                when (val r = seguro { Red.api.guardarVehiculo(VehiculoIn(patente, modelo, capacidad)) }) {
+                    is Res.Ok -> {
+                        tvEstadoVehiculo.setTextColor(Color.parseColor("#2E7D32"))
+                        tvEstadoVehiculo.text = "VehÃ­culo actualizado: ${r.v.patente} Â· ${r.v.modelo} (${r.v.capacidad} cupos)"
+                    }
+                    is Res.Error -> {
+                        tvEstadoVehiculo.setTextColor(Color.RED)
+                        tvEstadoVehiculo.text = r.msg
+                    }
+                }
+                btnGuardarVehiculo.isEnabled = true
+            }
+        }
+
+        btnElegirArchivo.setOnClickListener {
+            selectorArchivo.launch(arrayOf("image/*", "application/pdf"))
+        }
+
+        btnSubirDocumento.setOnClickListener {
+            val uri = archivoUri
+            if (uri == null) {
+                tvEstadoDocumento.setTextColor(Color.RED)
+                tvEstadoDocumento.text = "Primero selecciona una foto o PDF"
+                return@setOnClickListener
+            }
+
+            val tipoTexto = spTipo.selectedItem.toString()
+            btnSubirDocumento.isEnabled = false
+            tvEstadoDocumento.setTextColor(Color.DKGRAY)
+            tvEstadoDocumento.text = "Subiendo $tipoTexto..."
+
+            lifecycleScope.launch {
+                val bytes = withContext(Dispatchers.IO) {
+                    contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                }
+                if (bytes == null) {
+                    tvEstadoDocumento.setTextColor(Color.RED)
+                    tvEstadoDocumento.text = "No se pudo leer el archivo"
+                    btnSubirDocumento.isEnabled = true
+                    return@launch
+                }
+
+                val mime = contentResolver.getType(uri) ?: "application/octet-stream"
+                val tipoBody = tipoTexto.toRequestBody("text/plain".toMediaType())
+                val fileBody = bytes.toRequestBody(mime.toMediaTypeOrNull())
+                val filePart = MultipartBody.Part.createFormData(
+                    "archivo",
+                    nombreArchivo.ifBlank { "documento.bin" },
+                    fileBody
+                )
+
+                when (val r = seguro { Red.api.subirDocumento(tipoBody, filePart) }) {
+                    is Res.Ok -> {
+                        tvEstadoDocumento.setTextColor(Color.parseColor("#2E7D32"))
+                        tvEstadoDocumento.text = "Subido: ${r.v.tipo} (${r.v.nombreArchivo})"
+                        archivoUri = null
+                        nombreArchivo = ""
+                        tvArchivoSeleccionado.text = "NingÃºn archivo seleccionado"
+                        cargarDocumentos()
+                    }
+                    is Res.Error -> {
+                        tvEstadoDocumento.setTextColor(Color.RED)
+                        tvEstadoDocumento.text = r.msg
+                    }
+                }
+                btnSubirDocumento.isEnabled = true
+            }
+        }
+    }
+
+    private suspend fun cargarDatosDesdeServidor() {
+        (seguro { Red.api.miVehiculo() } as? Res.Ok)?.let { res ->
+            val v = res.v
+            if (!v.patente.isNullOrBlank()) {
+                etPatente.setText(v.patente)
+                etModelo.setText(v.modelo ?: "")
+                etCapacidad.setText((v.capacidad ?: 4).toString())
+                tvEstadoVehiculo.setTextColor(Color.parseColor("#2E7D32"))
+                tvEstadoVehiculo.text = "VehÃ­culo registrado: ${v.patente} Â· ${v.modelo} (${v.capacidad ?: 4} cupos)"
+            }
+        }
+        cargarDocumentos()
+    }
+
+    private suspend fun cargarDocumentos() {
+        when (val r = seguro { Red.api.misDocumentos() }) {
+            is Res.Ok -> {
+                if (r.v.isEmpty()) {
+                    tvDocsSubidos.text = "Documentos registrados: ninguno todavÃ­a."
+                } else {
+                    val lista = r.v.joinToString("\n") { "â€¢ ${it.tipo}: ${it.nombreArchivo}" }
+                    tvDocsSubidos.text = "Documentos registrados (${r.v.size}):\n$lista"
+                }
+            }
+            is Res.Error -> {
+                tvDocsSubidos.text = "No se pudieron cargar los documentos: ${r.msg}"
+            }
+        }
+    }
+
+    private fun obtenerNombreArchivo(uri: Uri): String {
+        var nombre = "documento"
+        contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+            val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (idx != -1 && cursor.moveToFirst()) {
+                nombre = cursor.getString(idx)
+            }
+        }
+        return nombre
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\MainActivity.kt ====================
+package cl.example.conatacoch
+
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import cl.example.conatacoch.data.LoginIn
+import cl.example.conatacoch.data.Perfil
+import cl.example.conatacoch.data.Red
+import cl.example.conatacoch.data.Res
+import cl.example.conatacoch.data.seguro
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var tvEstado: TextView
+    private lateinit var btnIngresar: Button
+    private lateinit var btnIrRegistro: Button
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Red.init(applicationContext)
+        setContentView(R.layout.activity_main)
+
+        etEmail = findViewById(R.id.etEmail)
+        etPassword = findViewById(R.id.etPassword)
+        tvEstado = findViewById(R.id.tvEstado)
+        btnIngresar = findViewById(R.id.btnIngresar)
+        btnIrRegistro = findViewById(R.id.btnIrRegistro)
+
+        btnIrRegistro.setOnClickListener {
+            startActivity(Intent(this, RegistroActivity::class.java))
+        }
+
+        btnIngresar.setOnClickListener { iniciarSesion() }
+
+        // Auto-login si ya existe una sesiÃ³n guardada
+        if (Red.sesion.access() != null || Red.sesion.refresh() != null) {
+            verificarSesionGuardada()
+        }
+    }
+
+    private fun verificarSesionGuardada() {
+        bloquearFormulario(true, "Verificando sesiÃ³n...")
+        lifecycleScope.launch {
+            when (val p = seguro { Red.api.yo() }) {
+                is Res.Ok -> {
+                    irSegunRol(p.v)
+                    return@launch
+                }
+                is Res.Error -> {
+                    if (p.code == 401) {
+                        Red.sesion.cerrar()
+                        tvEstado.text = ""
+                    } else {
+                        tvEstado.setTextColor(Color.RED)
+                        tvEstado.text = p.msg
+                    }
+                    bloquearFormulario(false)
+                }
+            }
+        }
+    }
+
+    private fun iniciarSesion() {
+        val email = etEmail.text.toString().trim().lowercase()
+        val clave = etPassword.text.toString()
+
+        if (email.isBlank() || clave.isBlank()) {
+            tvEstado.setTextColor(Color.RED)
+            tvEstado.text = "Completa correo y contraseÃ±a"
+            return
+        }
+
+        bloquearFormulario(true, "Conectando...")
+
+        lifecycleScope.launch {
+            when (val r = seguro { Red.api.login(LoginIn(email, clave)) }) {
+                is Res.Ok -> {
+                    Red.sesion.guardar(r.v.access, r.v.refresh)
+                    when (val p = seguro { Red.api.yo() }) {
+                        is Res.Ok -> {
+                            irSegunRol(p.v)
+                            return@launch
+                        }
+                        is Res.Error -> {
+                            tvEstado.setTextColor(Color.RED)
+                            tvEstado.text = p.msg
+                        }
+                    }
+                }
+                is Res.Error -> {
+                    tvEstado.setTextColor(Color.RED)
+                    tvEstado.text = r.msg
+                }
+            }
+            bloquearFormulario(false)
+        }
+    }
+
+    private fun irSegunRol(perfil: Perfil) {
+        val destino = if (perfil.rol == "CONDUCTOR") {
+            ConductorActivity::class.java
+        } else {
+            PasajeroActivity::class.java
+        }
+        startActivity(Intent(this, destino))
+        finish()
+    }
+
+    private fun bloquearFormulario(bloquear: Boolean, mensaje: String? = null) {
+        etEmail.isEnabled = !bloquear
+        etPassword.isEnabled = !bloquear
+        btnIngresar.isEnabled = !bloquear
+        btnIrRegistro.isEnabled = !bloquear
+        if (mensaje != null) {
+            tvEstado.setTextColor(Color.DKGRAY)
+            tvEstado.text = mensaje
+        }
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\PasajeroActivity.kt ====================
+package cl.example.conatacoch
+
+import android.Manifest
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.RadioGroup
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import cl.example.conatacoch.data.MapaHelper
+import cl.example.conatacoch.data.MarcadorMapa
+import cl.example.conatacoch.data.PagoIn
+import cl.example.conatacoch.data.Red
+import cl.example.conatacoch.data.Res
+import cl.example.conatacoch.data.Reserva
+import cl.example.conatacoch.data.ReservaIn
+import cl.example.conatacoch.data.UbicacionHelper
+import cl.example.conatacoch.data.VehiculoPub
+import cl.example.conatacoch.data.formatearPesos
+import cl.example.conatacoch.data.seguro
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.osmdroid.views.MapView
+import java.util.UUID
+
+class PasajeroActivity : AppCompatActivity() {
+
+    private var asientos = 1
+    private var reserva: Reserva? = null
+    private var disponibles: List<VehiculoPub> = emptyList()
+    private var tokenPago = UUID.randomUUID().toString()
+    private var mapaCentrado = false
+
+    private lateinit var ubicacion: UbicacionHelper
+    private lateinit var mapPasajero: MapView
+    private lateinit var llViajeActivo: LinearLayout
+    private lateinit var tvViajeDetalle: TextView
+    private lateinit var btnPagarWebpay: Button
+    private lateinit var tvInfoPago: TextView
+    private lateinit var llBuscarViaje: LinearLayout
+    private lateinit var etDestino: EditText
+    private lateinit var llDisponibles: LinearLayout
+    private lateinit var tvError: TextView
+    private lateinit var tvComprobante: TextView
+
+    private val pedirPermisoGps = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        if (ubicacion.tienePermiso()) {
+            ubicacion.iniciar { lifecycleScope.launch { refrescar() } }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Red.init(applicationContext)
+        MapaHelper.init(applicationContext)
+        ubicacion = UbicacionHelper(this)
+        setContentView(R.layout.activity_pasajero)
+
+        mapPasajero = findViewById(R.id.mapPasajero)
+        llViajeActivo = findViewById(R.id.llViajeActivo)
+        tvViajeDetalle = findViewById(R.id.tvViajeDetalle)
+        btnPagarWebpay = findViewById(R.id.btnPagarWebpay)
+        tvInfoPago = findViewById(R.id.tvInfoPago)
+        llBuscarViaje = findViewById(R.id.llBuscarViaje)
+        etDestino = findViewById(R.id.etDestino)
+        llDisponibles = findViewById(R.id.llDisponibles)
+        tvError = findViewById(R.id.tvErrorPasajero)
+        tvComprobante = findViewById(R.id.tvComprobante)
+
+        MapaHelper.configurar(mapPasajero, ubicacion.coordenadas())
+        findViewById<Button>(R.id.btnCentrarPasajero).setOnClickListener {
+            val c = ubicacion.coordenadas()
+            val r = reserva
+            when {
+                c != null -> MapaHelper.centrar(mapPasajero, c.first, c.second)
+                enCurso && r?.vehiculoLat != null && r.vehiculoLon != null ->
+                    MapaHelper.centrar(mapPasajero, r.vehiculoLat, r.vehiculoLon)
+                else -> Toast.makeText(this, "Esperando seÃ±al GPS...", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        if (!ubicacion.tienePermiso()) {
+            pedirPermisoGps.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        }
+
+        findViewById<Button>(R.id.btnSalirPasajero).setOnClickListener {
+            Red.sesion.cerrar()
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
+
+        findViewById<RadioGroup>(R.id.rgAsientos).setOnCheckedChangeListener { _, checkedId ->
+            asientos = when (checkedId) {
+                R.id.rb2 -> 2
+                R.id.rb3 -> 3
+                R.id.rb4 -> 4
+                else -> 1
+            }
+            lifecycleScope.launch { refrescar() }
+        }
+
+        btnPagarWebpay.setOnClickListener {
+            val r = reserva ?: return@setOnClickListener
+            lifecycleScope.launch {
+                when (val res = seguro { Red.api.pagar(r.id, PagoIn("WEBPAY", tokenPago)) }) {
+                    is Res.Ok -> {
+                        tvComprobante.text = "Pago exitoso. Comprobante: ${res.v.comprobante}"
+                        tokenPago = UUID.randomUUID().toString()
+                        tvError.text = ""
+                    }
+                    is Res.Error -> tvError.text = res.msg
+                }
+                refrescar()
+            }
+        }
+
+        findViewById<Button>(R.id.btnSosPasajero).setOnClickListener {
+            val r = reserva ?: run {
+                tvError.text = "No tienes un viaje activo para enviar SOS."
+                return@setOnClickListener
+            }
+            Sos.confirmar(
+                context = this,
+                scope = lifecycleScope,
+                ubicacion = ubicacion,
+                reservaId = r.id,
+                descripcion = "tu viaje en ${r.patente}",
+                onError = { tvError.text = it }
+            )
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    refrescar()
+                    delay(5000)
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapPasajero.onResume()
+        ubicacion.iniciar { pintar() }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        mapPasajero.onPause()
+        ubicacion.detener()
+    }
+
+    private val enCurso: Boolean
+        get() = reserva?.let { !(it.estado == "FINALIZADA" && it.pagada) } == true
+
+    private suspend fun refrescar() {
+        (seguro { Red.api.reservaActiva() } as? Res.Ok)?.let { reserva = it.v }
+        if (!enCurso) {
+            (seguro { Red.api.disponibles(asientos) } as? Res.Ok)?.let { lista ->
+                disponibles = lista.v.sortedBy { v -> distanciaMetros(v) ?: Float.MAX_VALUE }
+            }
+        }
+        pintar()
+    }
+
+    private fun distanciaMetros(v: VehiculoPub): Float? {
+        val lat = v.lat ?: return null
+        val lon = v.lon ?: return null
+        if (!ubicacion.tieneGpsReal) return null
+        return ubicacion.distanciaMetrosHasta(lat, lon)
+    }
+
+    private fun formatearDistanciaCoords(lat: Double?, lon: Double?): String {
+        if (lat == null || lon == null || !ubicacion.tieneGpsReal) return "Distancia no disponible"
+        val metros = ubicacion.distanciaMetrosHasta(lat, lon)
+        return if (metros < 1000f) {
+            "A ${metros.toInt()} m"
+        } else {
+            "A ${"%.1f".format(metros / 1000f)} km"
+        }
+    }
+
+    private fun pedirViaje(v: VehiculoPub) {
+        val destino = etDestino.text.toString().trim()
+        if (destino.isBlank()) {
+            tvError.text = "Escribe tu destino"
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Confirmar solicitud")
+            .setMessage(
+                "VehÃ­culo ${v.patente} (${v.modelo})\n" +
+                        "Conductor: ${v.conductor}\n" +
+                        "Asientos: $asientos Â· Destino: $destino\n\n" +
+                        "Â¿Enviar la solicitud?"
+            )
+            .setPositiveButton("Pedir viaje") { _, _ -> enviarSolicitud(v, destino) }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun enviarSolicitud(v: VehiculoPub, destino: String) {
+        val origen = ubicacion.coordenadas()
+        lifecycleScope.launch {
+            when (val r = seguro {
+                Red.api.reservar(ReservaIn(v.id, asientos, destino, origen?.first, origen?.second))
+            }) {
+                is Res.Ok -> {
+                    reserva = r.v
+                    tvError.text = ""
+                    tvComprobante.text = ""
+                    pintar()
+                }
+                is Res.Error -> {
+                    tvError.text = r.msg
+                    refrescar()
+                }
+            }
+        }
+    }
+
+    private fun formatearDistancia(v: VehiculoPub): String =
+        formatearDistanciaCoords(v.lat, v.lon)
+
+    private fun actualizarMapa() {
+        val coords = ubicacion.coordenadas()
+        val r = reserva
+        val marcadoresAutos = if (enCurso && r != null) {
+            if (r.vehiculoLat != null && r.vehiculoLon != null) {
+                listOf(
+                    MarcadorMapa(
+                        lat = r.vehiculoLat,
+                        lon = r.vehiculoLon,
+                        titulo = "Tu colectivo Â· ${r.patente}",
+                        detalle = "${r.conductor} Â· ${formatearDistanciaCoords(r.vehiculoLat, r.vehiculoLon)}"
+                    )
+                )
+            } else {
+                emptyList()
+            }
+        } else {
+            disponibles.mapNotNull { v ->
+                if (v.lat != null && v.lon != null) {
+                    MarcadorMapa(
+                        lat = v.lat,
+                        lon = v.lon,
+                        titulo = "${v.patente} Â· ${v.modelo}",
+                        detalle = "${v.conductor} Â· ${v.cuposLibres} cupo(s)"
+                    )
+                } else null
+            }
+        }
+
+        MapaHelper.actualizarMarcadores(
+            map = mapPasajero,
+            miUbicacion = coords,
+            miTitulo = "Mi ubicaciÃ³n",
+            miIconoRes = R.drawable.pin_usuario,
+            autos = marcadoresAutos
+        )
+
+        if (!mapaCentrado && coords != null) {
+            MapaHelper.centrar(mapPasajero, coords.first, coords.second)
+            mapaCentrado = true
+        }
+    }
+
+    private fun pintar() {
+        actualizarMapa()
+
+        val colorTexto = ContextCompat.getColor(this, R.color.brand_negro)
+        val r = reserva
+        if (enCurso && r != null) {
+            llViajeActivo.visibility = View.VISIBLE
+            llBuscarViaje.visibility = View.GONE
+
+            tvViajeDetalle.setTextColor(colorTexto)
+            tvInfoPago.setTextColor(colorTexto)
+
+            tvViajeDetalle.text = """
+                Patente: ${r.patente}
+                VehÃ­culo: ${r.modelo} Â· Conductor: ${r.conductor}
+                Destino: ${r.destino} Â· Asientos: ${r.asientos}
+                UbicaciÃ³n colectivo: ${formatearDistanciaCoords(r.vehiculoLat, r.vehiculoLon)}
+                Monto: ${formatearPesos(r.monto)}
+            """.trimIndent()
+
+            if (r.estado == "FINALIZADA" && !r.pagada) {
+                btnPagarWebpay.visibility = View.VISIBLE
+                tvInfoPago.text = ""
+            } else if (!r.pagada) {
+                btnPagarWebpay.visibility = View.GONE
+                tvInfoPago.text = "Viaje en curso. Si pagas en efectivo, el conductor lo registrarÃ¡ al finalizar."
+            } else {
+                btnPagarWebpay.visibility = View.GONE
+                tvInfoPago.text = ""
+            }
+            return
+        }
+
+        llViajeActivo.visibility = View.GONE
+        llBuscarViaje.visibility = View.VISIBLE
+        llDisponibles.removeAllViews()
+
+        if (disponibles.isEmpty()) {
+            llDisponibles.addView(TextView(this).apply {
+                text = "No hay colectivos disponibles por ahora. La lista se actualiza sola."
+            })
+            return
+        }
+
+        val colorTarjeta = ContextCompat.getColor(this, R.color.brand_blanco)
+
+        disponibles.forEach { v ->
+            val tarjeta = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(colorTarjeta)
+                setPadding(28, 24, 28, 24)
+                val params = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                params.bottomMargin = 20
+                layoutParams = params
+            }
+
+            tarjeta.addView(TextView(this).apply {
+                text = "${v.patente} Â· ${v.modelo}"
+                textSize = 17f
+                setTextColor(colorTexto)
+            })
+            tarjeta.addView(TextView(this).apply {
+                text = "Conductor: ${v.conductor} Â· ${formatearDistancia(v)}"
+                setTextColor(colorTexto)
+            })
+            tarjeta.addView(TextView(this).apply {
+                text = "${v.cuposLibres} cupo(s) disponible(s)" +
+                        if (v.maletero) " Â· Tiene maletero" else ""
+                setTextColor(colorTexto)
+            })
+            tarjeta.addView(Button(this).apply {
+                text = "Pedir viaje"
+                setOnClickListener { pedirViaje(v) }
+            })
+
+            llDisponibles.addView(tarjeta)
+        }
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\RegistroActivity.kt ====================
+package cl.example.conatacoch
+
+import android.graphics.Color
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.RadioGroup
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import cl.example.conatacoch.data.Red
+import cl.example.conatacoch.data.RegistroIn
+import cl.example.conatacoch.data.Res
+import cl.example.conatacoch.data.seguro
+import kotlinx.coroutines.launch
+
+class RegistroActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Red.init(applicationContext)
+        setContentView(R.layout.activity_registro)
+
+        val etNombre = findViewById<EditText>(R.id.etRegNombre)
+        val etEmail = findViewById<EditText>(R.id.etRegEmail)
+        val etPassword = findViewById<EditText>(R.id.etRegPassword)
+        val rgRol = findViewById<RadioGroup>(R.id.rgRol)
+        val tvEstado = findViewById<TextView>(R.id.tvRegEstado)
+        val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
+        val btnVolver = findViewById<Button>(R.id.btnVolverLogin)
+
+        btnVolver.setOnClickListener { finish() }
+
+        btnRegistrar.setOnClickListener {
+            val nombre = etNombre.text.toString().trim()
+            val email = etEmail.text.toString().trim().lowercase()
+            val clave = etPassword.text.toString()
+            val rol = if (rgRol.checkedRadioButtonId == R.id.rbConductor) "CONDUCTOR" else "PASAJERO"
+
+            if (nombre.isBlank() || email.isBlank()) {
+                tvEstado.setTextColor(Color.RED)
+                tvEstado.text = "Completa nombre y correo"
+                return@setOnClickListener
+            }
+            if (clave.length < 10) {
+                tvEstado.setTextColor(Color.RED)
+                tvEstado.text = "La contraseÃ±a debe tener al menos 10 caracteres"
+                return@setOnClickListener
+            }
+
+            btnRegistrar.isEnabled = false
+            tvEstado.setTextColor(Color.DKGRAY)
+            tvEstado.text = "Creando cuenta..."
+
+            lifecycleScope.launch {
+                when (val r = seguro { Red.api.registro(RegistroIn(nombre, email, clave, rol)) }) {
+                    is Res.Ok -> {
+                        val resp = r.v
+                        if (resp.isSuccessful) {
+                            Toast.makeText(
+                                this@RegistroActivity,
+                                "Cuenta creada. Inicia sesiÃ³n con tu correo.",
+                                Toast.LENGTH_LONG
+                            ).show()
+                            finish()
+                            return@launch
+                        } else {
+                            tvEstado.setTextColor(Color.RED)
+                            tvEstado.text = when (resp.code()) {
+                                409 -> "Ese correo ya estÃ¡ registrado"
+                                400 -> "Datos invÃ¡lidos o clave menor a 10 caracteres"
+                                else -> "Error HTTP ${resp.code()}"
+                            }
+                        }
+                    }
+                    is Res.Error -> {
+                        tvEstado.setTextColor(Color.RED)
+                        tvEstado.text = r.msg
+                    }
+                }
+                btnRegistrar.isEnabled = true
+            }
+        }
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\Sos.kt ====================
+package cl.example.conatacoch
+
+import android.content.Context
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.LifecycleCoroutineScope
+import cl.example.conatacoch.data.Red
+import cl.example.conatacoch.data.Res
+import cl.example.conatacoch.data.SosIn
+import cl.example.conatacoch.data.UbicacionHelper
+import cl.example.conatacoch.data.seguro
+import kotlinx.coroutines.launch
+
+/** Flujo Ãºnico de alerta SOS para conductor y pasajero. Nunca envÃ­a coordenadas inventadas. */
+object Sos {
+    fun confirmar(
+        context: Context,
+        scope: LifecycleCoroutineScope,
+        ubicacion: UbicacionHelper,
+        reservaId: Long,
+        descripcion: String,
+        onError: (String) -> Unit
+    ) {
+        val coords = ubicacion.coordenadas()
+        if (coords == null) {
+            AlertDialog.Builder(context)
+                .setTitle("Sin ubicaciÃ³n GPS")
+                .setMessage(
+                    "No podemos enviar tu ubicaciÃ³n todavÃ­a. " +
+                        "Si estÃ¡s en peligro, llama al 133 (Carabineros), 132 (Bomberos) o 131 (Ambulancia)."
+                )
+                .setPositiveButton("Entendido", null)
+                .show()
+            return
+        }
+
+        AlertDialog.Builder(context)
+            .setTitle("Enviar alerta SOS")
+            .setMessage("Se enviarÃ¡ tu ubicaciÃ³n actual para $descripcion. Â¿Confirmar?")
+            .setPositiveButton("Enviar SOS") { _, _ ->
+                scope.launch {
+                    when (val res = seguro {
+                        Red.api.enviarSos(SosIn(reservaId, coords.first, coords.second))
+                    }) {
+                        is Res.Ok -> {
+                            if (res.v.isSuccessful) {
+                                Toast.makeText(context, "Alerta SOS enviada", Toast.LENGTH_LONG).show()
+                            } else {
+                                onError("No se pudo enviar el SOS (HTTP ${res.v.code()}). Llama al 133 o al 131.")
+                            }
+                        }
+                        is Res.Error -> onError(res.msg)
+                    }
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+}
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\Api.kt ====================
+package cl.example.conatacoch.data
+
+import retrofit2.Call
+import retrofit2.Response
+import retrofit2.http.*
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+
+interface Api {
+    @POST("auth/registro/")
+    suspend fun registro(@Body b: RegistroIn): Response<Unit>
+    @POST("auth/login/")
+    suspend fun login(@Body b: LoginIn): TokenOut
+
+    @GET("yo/")
+    suspend fun yo(): Perfil
+
+    @GET("conductor/vehiculo/")
+    suspend fun miVehiculo(): Vehiculo
+
+    @PUT("conductor/vehiculo/")
+    suspend fun guardarVehiculo(@Body v: VehiculoIn): Vehiculo
+
+
+    @GET("conductor/documentos/")
+    suspend fun misDocumentos(): List<DocumentoOut>
+
+    @Multipart
+    @POST("conductor/documentos/")
+    suspend fun subirDocumento(
+        @Part("tipo") tipo: RequestBody,
+        @Part archivo: MultipartBody.Part
+    ): DocumentoOut
+
+    @PATCH("conductor/estado/")
+    suspend fun estado(@Body e: EstadoIn): EstadoIn
+
+    @GET("conductor/reservas/")
+    suspend fun pedidos(): List<Reserva>
+
+    @GET("vehiculos/disponibles/")
+    suspend fun disponibles(@Query("asientos") asientos: Int): List<VehiculoPub>
+
+    @POST("reservas/")
+    suspend fun reservar(@Body r: ReservaIn): Reserva
+
+    @GET("reservas/activa/")
+    suspend fun reservaActiva(): Reserva?
+
+    @POST("reservas/{id}/finalizar/")
+    suspend fun finalizar(@Path("id") id: Long): Reserva
+
+    @POST("reservas/{id}/pagar/")
+    suspend fun pagar(@Path("id") id: Long, @Body p: PagoIn): PagoOut
+
+    @POST("sos/")
+    suspend fun enviarSos(@Body s: SosIn): Response<Unit>
+}
+
+interface ApiAuth {
+    @POST("auth/refresh/")
+    fun refrescar(@Body b: RefreshIn): Call<TokenOut>
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\FirebaseRepo.kt ====================
+
+package cl.example.conatacoch.data
+
+
+import cl.example.conatacoch.dataconnect.*
+import kotlinx.coroutines.tasks.await
+import cl.example.conatacoch.dataconnect.ExampleConnector
+import cl.example.conatacoch.dataconnect.MiPerfilQuery
+import cl.example.conatacoch.dataconnect.MiVehiculoQuery
+import cl.example.conatacoch.dataconnect.VehiculosDisponiblesQuery
+import cl.example.conatacoch.dataconnect.instance
+import com.google.firebase.auth.FirebaseAuth
+import java.util.UUID
+
+object FirebaseRepo {
+
+    private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
+    private val db: ExampleConnector by lazy { ExampleConnector.instance }
+
+    fun haySesionActiva(): Boolean = auth.currentUser != null
+
+    fun cerrarSesion() {
+        auth.signOut()
+    }
+
+    /**
+     * Crea la cuenta en Firebase Auth y guarda el registro en la tabla SQL 'perfil'.
+     */
+    suspend fun registrarUsuario(
+        nombre: String,
+        email: String,
+        password: String,
+        rol: String
+    ): Result<MiPerfilQuery.Data.Perfil?> = runCatching {
+        auth.createUserWithEmailAndPassword(email.trim(), password).await()
+
+        val rolNormalizado = rol.uppercase()
+        val estadoInicial = if (rolNormalizado == "CONDUCTOR") "PENDIENTE" else null
+
+        db.crearPerfil.execute(
+            nombre = nombre.trim(),
+            email = email.trim().lowercase(),
+            rol = rolNormalizado
+        ) {
+            estadoValidacion = estadoInicial
+        }
+
+        db.miPerfil.execute().data.perfil
+    }
+
+    /**
+     * Inicia sesiÃ³n en Firebase Auth y consulta el perfil desde PostgreSQL.
+     */
+    suspend fun iniciarSesion(
+        email: String,
+        password: String
+    ): Result<MiPerfilQuery.Data.Perfil?> = runCatching {
+        auth.signInWithEmailAndPassword(email.trim(), password).await()
+        db.miPerfil.execute().data.perfil
+    }
+
+    suspend fun obtenerMiPerfil(): Result<MiPerfilQuery.Data.Perfil?> = runCatching {
+        db.miPerfil.execute().data.perfil
+    }
+
+    suspend fun guardarVehiculo(
+        patente: String,
+        modelo: String,
+        capacidad: Int
+    ): Result<Unit> = runCatching {
+        db.guardarVehiculo.execute(
+            patente = patente.trim().uppercase(),
+            modelo = modelo.trim(),
+            capacidad = capacidad
+        )
+    }
+
+    suspend fun obtenerMiVehiculo(): Result<MiVehiculoQuery.Data.VehiculosItem?> = runCatching {
+        db.miVehiculo.execute().data.vehiculos.firstOrNull()
+    }
+
+    suspend fun actualizarEstadoVehiculo(
+        vehiculoId: UUID,
+        enLinea: Boolean? = null,
+        cuposLibres: Int? = null,
+        maletero: Boolean? = null,
+        lat: Double? = null,
+        lon: Double? = null
+    ): Result<Unit> = runCatching {
+        db.actualizarEstadoVehiculo.execute(vehiculoId = vehiculoId) {
+            this.enLinea = enLinea
+            this.cuposLibres = cuposLibres
+            this.maletero = maletero
+            this.lat = lat
+            this.lon = lon
+        }
+    }
+
+    suspend fun listarVehiculosDisponibles(
+        asientos: Int
+    ): Result<List<VehiculosDisponiblesQuery.Data.VehiculosItem>> = runCatching {
+        db.vehiculosDisponibles.execute(asientos = asientos).data.vehiculos
+    }
+
+    suspend fun crearReserva(
+        vehiculoId: UUID,
+        asientos: Int,
+        destino: String,
+        origenLat: Double?,
+        origenLon: Double?
+    ): Result<Unit> = runCatching {
+        db.crearReserva.execute(
+            vehiculoId = vehiculoId,
+            asientos = asientos,
+            destino = destino.trim(),
+            monto = 1000 * asientos
+        ) {
+            this.origenLat = origenLat
+            this.origenLon = origenLon
+        }
+    }
+
+    suspend fun registrarPago(
+        reservaId: UUID,
+        medio: String,
+        monto: Int
+    ): Result<String> = runCatching {
+        val tokenUnico = UUID.randomUUID().toString()
+        val comprobante = "CONA-${tokenUnico.take(8).uppercase()}"
+
+        db.registrarPago.execute(
+            reservaId = reservaId,
+            medio = medio.uppercase(),
+            token = tokenUnico,
+            comprobante = comprobante,
+            monto = monto
+        )
+        comprobante
+    }
+
+    suspend fun enviarAlertaSos(
+        reservaId: UUID,
+        lat: Double,
+        lon: Double
+    ): Result<Unit> = runCatching {
+        db.enviarSos.execute(
+            reservaId = reservaId,
+            lat = lat,
+            lon = lon
+        )
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\Formato.kt ====================
+package cl.example.conatacoch.data
+
+/** Formatea montos en pesos chilenos: 4000 -> "$4.000" */
+fun formatearPesos(monto: Int): String {
+    val conPuntos = monto.toString().reversed().chunked(3).joinToString(".").reversed()
+    return "\$$conPuntos"
+}
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\MapaHelper.kt ====================
+package cl.example.conatacoch.data
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.view.MotionEvent
+import androidx.core.content.ContextCompat
+import cl.example.conatacoch.R
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+import java.io.File
+
+data class MarcadorMapa(
+    val lat: Double,
+    val lon: Double,
+    val titulo: String,
+    val detalle: String = "",
+    val iconoRes: Int = R.drawable.pin_colectivo
+)
+
+object MapaHelper {
+
+    // Solo para encuadre inicial de cÃ¡mara cuando aÃºn no hay fix GPS
+    private const val LAT_CAMARA_INICIAL = -33.610
+    private const val LON_CAMARA_INICIAL = -70.575
+
+    fun init(context: Context) {
+        val ctx = context.applicationContext
+        val cfg = Configuration.getInstance()
+        cfg.load(ctx, ctx.getSharedPreferences("osmdroid_prefs", Context.MODE_PRIVATE))
+        cfg.userAgentValue = ctx.packageName
+        cfg.osmdroidBasePath = File(ctx.cacheDir, "osmdroid")
+        cfg.osmdroidTileCache = File(cfg.osmdroidBasePath, "tiles")
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    fun configurar(map: MapView, coordsIniciales: Pair<Double, Double>?, zoom: Double = 15.0) {
+        map.setTileSource(TileSourceFactory.MAPNIK)
+        map.setMultiTouchControls(true)
+        map.controller.setZoom(zoom)
+        val lat = coordsIniciales?.first ?: LAT_CAMARA_INICIAL
+        val lon = coordsIniciales?.second ?: LON_CAMARA_INICIAL
+        map.controller.setCenter(GeoPoint(lat, lon))
+
+        // Permite mover y hacer zoom en el mapa sin que el ScrollView intercepte el gesto
+        map.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE ->
+                    v.parent?.requestDisallowInterceptTouchEvent(true)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    v.parent?.requestDisallowInterceptTouchEvent(false)
+            }
+            false
+        }
+    }
+
+    fun centrar(map: MapView, lat: Double, lon: Double, zoom: Double = 16.0) {
+        map.controller.setZoom(zoom)
+        map.controller.animateTo(GeoPoint(lat, lon))
+    }
+
+    fun actualizarMarcadores(
+        map: MapView,
+        miUbicacion: Pair<Double, Double>?,
+        miTitulo: String,
+        miIconoRes: Int = R.drawable.pin_usuario,
+        autos: List<MarcadorMapa> = emptyList()
+    ) {
+        map.overlays.clear()
+
+        autos.forEach { a ->
+            val m = Marker(map).apply {
+                position = GeoPoint(a.lat, a.lon)
+                title = a.titulo
+                snippet = a.detalle
+                icon = ContextCompat.getDrawable(map.context, a.iconoRes)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+            }
+            map.overlays.add(m)
+        }
+
+        miUbicacion?.let { (lat, lon) ->
+            val mio = Marker(map).apply {
+                position = GeoPoint(lat, lon)
+                title = miTitulo
+                icon = ContextCompat.getDrawable(map.context, miIconoRes)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+            }
+            map.overlays.add(mio)
+        }
+
+        map.invalidate()
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\Modelos.kt ====================
+
+package cl.example.conatacoch.data
+
+import com.google.gson.annotations.SerializedName
+
+data class RegistroIn(val nombre: String, val email: String, val password: String, val rol: String)
+data class LoginIn(val username: String, val password: String)
+data class RefreshIn(val refresh: String)
+data class TokenOut(val access: String, val refresh: String)
+
+data class Perfil(
+    val id: Long,
+    val nombre: String,
+    val rol: String,
+    @SerializedName("estado_validacion") val estadoValidacion: String?,
+    @SerializedName("motivo_rechazo") val motivoRechazo: String?
+)
+
+data class Vehiculo(
+    val id: Long = 0,
+    val patente: String? = null,
+    val modelo: String? = null,
+    val capacidad: Int? = null,
+    @SerializedName("cupos_libres") val cuposLibres: Int = 0,
+    val maletero: Boolean = false,
+    @SerializedName("en_linea") val enLinea: Boolean = false
+)
+
+data class EstadoIn(
+    @SerializedName("en_linea") val enLinea: Boolean? = null,
+    @SerializedName("cupos_libres") val cuposLibres: Int? = null,
+    val maletero: Boolean? = null,
+    val lat: Double? = null,
+    val lon: Double? = null
+)
+
+data class VehiculoPub(
+    val id: Long,
+    val patente: String,
+    val modelo: String,
+    @SerializedName("cupos_libres") val cuposLibres: Int,
+    val maletero: Boolean,
+    val lat: Double?,
+    val lon: Double?,
+    val conductor: String
+)
+
+data class ReservaIn(
+    val vehiculo: Long,
+    val asientos: Int,
+    val destino: String,
+    @SerializedName("origen_lat") val origenLat: Double? = null,
+    @SerializedName("origen_lon") val origenLon: Double? = null
+)
+
+data class Reserva(
+    val id: Long,
+    val estado: String,
+    val asientos: Int,
+    val destino: String,
+    val patente: String,
+    val modelo: String,
+    val conductor: String,
+    val monto: Int,
+    val pagada: Boolean,
+    @SerializedName("vehiculo_lat") val vehiculoLat: Double? = null,
+    @SerializedName("vehiculo_lon") val vehiculoLon: Double? = null,
+    @SerializedName("origen_lat") val origenLat: Double? = null,
+    @SerializedName("origen_lon") val origenLon: Double? = null
+)
+
+data class PagoIn(val medio: String, val token: String)
+data class PagoOut(val comprobante: String, val monto: Int)
+
+data class VehiculoIn(
+    val patente: String,
+    val modelo: String,
+    val capacidad: Int
+)
+
+data class DocumentoOut(
+    val id: Long,
+    val tipo: String,
+    @SerializedName("nombre_archivo") val nombreArchivo: String,
+    @SerializedName("subido_en") val subidoEn: String
+)
+
+data class SosIn(
+    val reserva: Long,
+    val lat: Double,
+    val lon: Double
+)
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\Red.kt ====================
+
+package cl.example.conatacoch.data
+
+import android.content.Context
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
+import cl.example.conatacoch.BuildConfig
+import okhttp3.OkHttpClient
+import retrofit2.HttpException
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.io.IOException
+
+class SessionManager(context: Context) {
+    private val appCtx = context.applicationContext
+    private val prefs = try {
+        EncryptedSharedPreferences.create(
+            appCtx, "sesion",
+            MasterKey.Builder(appCtx).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        )
+    } catch (_: Exception) {
+        appCtx.getSharedPreferences("sesion_fallback", Context.MODE_PRIVATE)
+    }
+
+    fun guardar(access: String, refresh: String) =
+        prefs.edit().putString("a", access).putString("r", refresh).apply()
+
+    fun access(): String? = prefs.getString("a", null)
+    fun refresh(): String? = prefs.getString("r", null)
+    fun cerrar() = prefs.edit().clear().apply()
+}
+
+object Red {
+    lateinit var sesion: SessionManager
+
+    fun init(context: Context) {
+        if (!::sesion.isInitialized) {
+            sesion = SessionManager(context)
+        }
+    }
+
+    // La URL se define por tipo de compilaciÃ³n en app/build.gradle.kts (debug: local, release: HTTPS)
+    private val BASE_URL = BuildConfig.BASE_URL
+
+    private fun base() = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .addConverterFactory(GsonConverterFactory.create())
+
+    private val apiAuth: ApiAuth by lazy { base().build().create(ApiAuth::class.java) }
+
+    private val cliente by lazy {
+        OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val t = sesion.access()
+                val pedido = if (t == null) chain.request()
+                else chain.request().newBuilder().header("Authorization", "Bearer $t").build()
+                chain.proceed(pedido)
+            }
+            .authenticator { _, resp ->
+                if (resp.priorResponse != null) return@authenticator null
+                val ref = sesion.refresh() ?: return@authenticator null
+                val r = apiAuth.refrescar(RefreshIn(ref)).execute()
+                val nuevo = r.body()
+                if (r.isSuccessful && nuevo != null) {
+                    sesion.guardar(nuevo.access, nuevo.refresh)
+                    resp.request.newBuilder().header("Authorization", "Bearer ${nuevo.access}").build()
+                } else {
+                    sesion.cerrar()
+                    null
+                }
+            }
+            .build()
+    }
+
+    val api: Api by lazy { base().client(cliente).build().create(Api::class.java) }
+}
+
+sealed class Res<out T> {
+    data class Ok<T>(val v: T) : Res<T>()
+    data class Error(val code: Int, val msg: String) : Res<Nothing>()
+}
+
+suspend fun <T> seguro(f: suspend () -> T): Res<T> = try {
+    Res.Ok(f())
+} catch (e: HttpException) {
+    Res.Error(
+        e.code(),
+        when (e.code()) {
+            401 -> "Correo o contraseÃ±a incorrectos"
+            403 -> "Sin permiso para esta acciÃ³n"
+            409 -> "Sin cupos disponibles"
+            else -> "Error HTTP ${e.code()}"
+        }
+    )
+} catch (e: IOException) {
+    Res.Error(0, "Sin conexiÃ³n: ${e.message}")
+} catch (e: Exception) {
+    Res.Error(-1, "Error interno: ${e.javaClass.simpleName}: ${e.message}")
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\data\UbicacionHelper.kt ====================
+package cl.example.conatacoch.data
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Build
+import android.os.Bundle
+import androidx.core.content.ContextCompat
+
+class UbicacionHelper(private val context: Context) {
+
+    var lat: Double = 0.0
+        private set
+    var lon: Double = 0.0
+        private set
+    var tieneGpsReal: Boolean = false
+        private set
+
+    private val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    private var alActualizar: (() -> Unit)? = null
+
+    private val listener = object : LocationListener {
+        override fun onLocationChanged(location: Location) {
+            actualizarUbicacion(location)
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+        override fun onProviderEnabled(provider: String) {}
+        override fun onProviderDisabled(provider: String) {}
+    }
+
+    private fun actualizarUbicacion(location: Location) {
+        val cambio = !tieneGpsReal || lat != location.latitude || lon != location.longitude
+        lat = location.latitude
+        lon = location.longitude
+        tieneGpsReal = true
+        if (cambio) alActualizar?.invoke()
+    }
+
+    fun tienePermiso(): Boolean {
+        val fine = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        return fine || coarse
+    }
+
+    @SuppressLint("MissingPermission")
+    fun iniciar(onUpdate: (() -> Unit)? = null) {
+        alActualizar = onUpdate
+        if (!tienePermiso()) return
+
+        val proveedores = mutableListOf(
+            LocationManager.GPS_PROVIDER,
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            proveedores.add(0, LocationManager.FUSED_PROVIDER)
+        }
+
+        var mejor: Location? = null
+
+        for (p in proveedores) {
+            try {
+                val ultima = manager.getLastKnownLocation(p)
+                if (ultima != null && (mejor == null || ultima.time > mejor.time)) {
+                    mejor = ultima
+                }
+                if (manager.isProviderEnabled(p)) {
+                    manager.requestLocationUpdates(p, 2000L, 0f, listener)
+                }
+            } catch (_: Exception) {
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val proveedorActivo = when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                        manager.isProviderEnabled(LocationManager.FUSED_PROVIDER) -> LocationManager.FUSED_PROVIDER
+                manager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
+                else -> null
+            }
+            if (proveedorActivo != null) {
+                try {
+                    manager.getCurrentLocation(
+                        proveedorActivo,
+                        null,
+                        ContextCompat.getMainExecutor(context)
+                    ) { loc ->
+                        if (loc != null) actualizarUbicacion(loc)
+                    }
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        mejor?.let {
+            lat = it.latitude
+            lon = it.longitude
+            tieneGpsReal = true
+        }
+    }
+
+    fun detener() {
+        alActualizar = null
+        try {
+            manager.removeUpdates(listener)
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Coordenadas reales del dispositivo, o null si no hay GPS. Nunca devuelve valores por defecto. */
+    fun coordenadas(): Pair<Double, Double>? =
+        if (tieneGpsReal) Pair(lat, lon) else null
+
+    fun distanciaMetrosHasta(destLat: Double, destLon: Double): Float {
+        val resultado = FloatArray(1)
+        Location.distanceBetween(lat, lon, destLat, destLon, resultado)
+        return resultado[0]
+    }
+}
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\ActualizarEstadoVehiculoMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface ActualizarEstadoVehiculoMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      ActualizarEstadoVehiculoMutation.Data,
+      ActualizarEstadoVehiculoMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val vehiculoId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val enLinea: com.google.firebase.dataconnect.OptionalVariable<Boolean?>,
+  
+    val cuposLibres: com.google.firebase.dataconnect.OptionalVariable<Int?>,
+  
+    val maletero: com.google.firebase.dataconnect.OptionalVariable<Boolean?>,
+  
+    val lat: com.google.firebase.dataconnect.OptionalVariable<Double?>,
+  
+    val lon: com.google.firebase.dataconnect.OptionalVariable<Double?>,
+  
+  ) {
+    
+    
+      
+      @kotlin.DslMarker public annotation class BuilderDsl
+
+      
+      @BuilderDsl
+      public interface Builder {
+        public var vehiculoId: java.util.UUID
+        public var enLinea: Boolean?
+        public var cuposLibres: Int?
+        public var maletero: Boolean?
+        public var lat: Double?
+        public var lon: Double?
+        
+      }
+
+      public companion object {
+        
+        @Suppress("NAME_SHADOWING")
+        public fun build(
+          vehiculoId: java.util.UUID,
+          block_: Builder.() -> Unit
+        ): Variables {
+          var vehiculoId= vehiculoId
+            var enLinea: com.google.firebase.dataconnect.OptionalVariable<Boolean?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            var cuposLibres: com.google.firebase.dataconnect.OptionalVariable<Int?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            var maletero: com.google.firebase.dataconnect.OptionalVariable<Boolean?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            var lat: com.google.firebase.dataconnect.OptionalVariable<Double?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            var lon: com.google.firebase.dataconnect.OptionalVariable<Double?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            
+
+          return object : Builder {
+            override var vehiculoId: java.util.UUID
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { vehiculoId = value_ }
+              
+            override var enLinea: Boolean?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { enLinea = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            override var cuposLibres: Int?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { cuposLibres = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            override var maletero: Boolean?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { maletero = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            override var lat: Double?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { lat = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            override var lon: Double?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { lon = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            
+          }.apply(block_)
+          .let {
+            Variables(
+              vehiculoId=vehiculoId,enLinea=enLinea,cuposLibres=cuposLibres,maletero=maletero,lat=lat,lon=lon,
+            )
+          }
+        }
+      }
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val vehiculo_update: VehiculoKey?,
+  
+  ) {
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "ActualizarEstadoVehiculo"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun ActualizarEstadoVehiculoMutation.ref(
+  
+    vehiculoId: java.util.UUID,
+
+  
+    block_: ActualizarEstadoVehiculoMutation.Variables.Builder.() -> Unit = {}
+  
+): com.google.firebase.dataconnect.MutationRef<
+    ActualizarEstadoVehiculoMutation.Data,
+    ActualizarEstadoVehiculoMutation.Variables
+  > =
+  ref(
+    
+      ActualizarEstadoVehiculoMutation.Variables.build(
+        vehiculoId=vehiculoId,
+  
+    block_
+      )
+    
+  )
+
+public suspend fun ActualizarEstadoVehiculoMutation.execute(
+
+  
+    
+      vehiculoId: java.util.UUID,
+
+  
+    block_: ActualizarEstadoVehiculoMutation.Variables.Builder.() -> Unit = {}
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    ActualizarEstadoVehiculoMutation.Data,
+    ActualizarEstadoVehiculoMutation.Variables
+  > =
+  ref(
+    
+      vehiculoId=vehiculoId,
+  
+    block_
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\CrearPerfilMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface CrearPerfilMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      CrearPerfilMutation.Data,
+      CrearPerfilMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val nombre: String,
+  
+    val email: String,
+  
+    val rol: String,
+  
+    val estadoValidacion: com.google.firebase.dataconnect.OptionalVariable<String?>,
+  
+  ) {
+    
+    
+      
+      @kotlin.DslMarker public annotation class BuilderDsl
+
+      
+      @BuilderDsl
+      public interface Builder {
+        public var nombre: String
+        public var email: String
+        public var rol: String
+        public var estadoValidacion: String?
+        
+      }
+
+      public companion object {
+        
+        @Suppress("NAME_SHADOWING")
+        public fun build(
+          nombre: String,email: String,rol: String,
+          block_: Builder.() -> Unit
+        ): Variables {
+          var nombre= nombre
+            var email= email
+            var rol= rol
+            var estadoValidacion: com.google.firebase.dataconnect.OptionalVariable<String?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            
+
+          return object : Builder {
+            override var nombre: String
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { nombre = value_ }
+              
+            override var email: String
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { email = value_ }
+              
+            override var rol: String
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { rol = value_ }
+              
+            override var estadoValidacion: String?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { estadoValidacion = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            
+          }.apply(block_)
+          .let {
+            Variables(
+              nombre=nombre,email=email,rol=rol,estadoValidacion=estadoValidacion,
+            )
+          }
+        }
+      }
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val perfil_upsert: PerfilKey,
+  
+  ) {
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "CrearPerfil"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun CrearPerfilMutation.ref(
+  
+    nombre: String,email: String,rol: String,
+
+  
+    block_: CrearPerfilMutation.Variables.Builder.() -> Unit = {}
+  
+): com.google.firebase.dataconnect.MutationRef<
+    CrearPerfilMutation.Data,
+    CrearPerfilMutation.Variables
+  > =
+  ref(
+    
+      CrearPerfilMutation.Variables.build(
+        nombre=nombre,email=email,rol=rol,
+  
+    block_
+      )
+    
+  )
+
+public suspend fun CrearPerfilMutation.execute(
+
+  
+    
+      nombre: String,email: String,rol: String,
+
+  
+    block_: CrearPerfilMutation.Variables.Builder.() -> Unit = {}
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    CrearPerfilMutation.Data,
+    CrearPerfilMutation.Variables
+  > =
+  ref(
+    
+      nombre=nombre,email=email,rol=rol,
+  
+    block_
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\CrearReservaMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface CrearReservaMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      CrearReservaMutation.Data,
+      CrearReservaMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val vehiculoId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val asientos: Int,
+  
+    val destino: String,
+  
+    val monto: Int,
+  
+    val origenLat: com.google.firebase.dataconnect.OptionalVariable<Double?>,
+  
+    val origenLon: com.google.firebase.dataconnect.OptionalVariable<Double?>,
+  
+  ) {
+    
+    
+      
+      @kotlin.DslMarker public annotation class BuilderDsl
+
+      
+      @BuilderDsl
+      public interface Builder {
+        public var vehiculoId: java.util.UUID
+        public var asientos: Int
+        public var destino: String
+        public var monto: Int
+        public var origenLat: Double?
+        public var origenLon: Double?
+        
+      }
+
+      public companion object {
+        
+        @Suppress("NAME_SHADOWING")
+        public fun build(
+          vehiculoId: java.util.UUID,asientos: Int,destino: String,monto: Int,
+          block_: Builder.() -> Unit
+        ): Variables {
+          var vehiculoId= vehiculoId
+            var asientos= asientos
+            var destino= destino
+            var monto= monto
+            var origenLat: com.google.firebase.dataconnect.OptionalVariable<Double?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            var origenLon: com.google.firebase.dataconnect.OptionalVariable<Double?> =
+                com.google.firebase.dataconnect.OptionalVariable.Undefined
+            
+
+          return object : Builder {
+            override var vehiculoId: java.util.UUID
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { vehiculoId = value_ }
+              
+            override var asientos: Int
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { asientos = value_ }
+              
+            override var destino: String
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { destino = value_ }
+              
+            override var monto: Int
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { monto = value_ }
+              
+            override var origenLat: Double?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { origenLat = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            override var origenLon: Double?
+              get() = throw UnsupportedOperationException("getting builder values is not supported")
+              set(value_) { origenLon = com.google.firebase.dataconnect.OptionalVariable.Value(value_) }
+              
+            
+          }.apply(block_)
+          .let {
+            Variables(
+              vehiculoId=vehiculoId,asientos=asientos,destino=destino,monto=monto,origenLat=origenLat,origenLon=origenLon,
+            )
+          }
+        }
+      }
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val query: Query?,
+  
+    val vehiculo_update: VehiculoKey?,
+  
+    val reserva_insert: ReservaKey,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Query(
+  
+    val vehiculo: Vehiculo?,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Vehiculo(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val enLinea: Boolean,
+  
+    val cuposLibres: Int,
+  
+  ) {
+    
+    
+  }
+      
+    
+    
+  }
+      
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "CrearReserva"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun CrearReservaMutation.ref(
+  
+    vehiculoId: java.util.UUID,asientos: Int,destino: String,monto: Int,
+
+  
+    block_: CrearReservaMutation.Variables.Builder.() -> Unit = {}
+  
+): com.google.firebase.dataconnect.MutationRef<
+    CrearReservaMutation.Data,
+    CrearReservaMutation.Variables
+  > =
+  ref(
+    
+      CrearReservaMutation.Variables.build(
+        vehiculoId=vehiculoId,asientos=asientos,destino=destino,monto=monto,
+  
+    block_
+      )
+    
+  )
+
+public suspend fun CrearReservaMutation.execute(
+
+  
+    
+      vehiculoId: java.util.UUID,asientos: Int,destino: String,monto: Int,
+
+  
+    block_: CrearReservaMutation.Variables.Builder.() -> Unit = {}
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    CrearReservaMutation.Data,
+    CrearReservaMutation.Variables
+  > =
+  ref(
+    
+      vehiculoId=vehiculoId,asientos=asientos,destino=destino,monto=monto,
+  
+    block_
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\EnviarSosMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface EnviarSosMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      EnviarSosMutation.Data,
+      EnviarSosMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val reservaId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val lat: Double,
+  
+    val lon: Double,
+  
+  ) {
+    
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val alertaSos_insert: AlertaSosKey,
+  
+  ) {
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "EnviarSOS"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun EnviarSosMutation.ref(
+  
+    reservaId: java.util.UUID,lat: Double,lon: Double,
+
+  
+  
+): com.google.firebase.dataconnect.MutationRef<
+    EnviarSosMutation.Data,
+    EnviarSosMutation.Variables
+  > =
+  ref(
+    
+      EnviarSosMutation.Variables(
+        reservaId=reservaId,lat=lat,lon=lon,
+  
+      )
+    
+  )
+
+public suspend fun EnviarSosMutation.execute(
+
+  
+    
+      reservaId: java.util.UUID,lat: Double,lon: Double,
+
+  
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    EnviarSosMutation.Data,
+    EnviarSosMutation.Variables
+  > =
+  ref(
+    
+      reservaId=reservaId,lat=lat,lon=lon,
+  
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\ExampleConnector.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+import com.google.firebase.dataconnect.getInstance as _fdcGetInstance
+import kotlin.time.Duration.Companion.milliseconds as _milliseconds
+
+public interface ExampleConnector : com.google.firebase.dataconnect.generated.GeneratedConnector<ExampleConnector> {
+  override val dataConnect: com.google.firebase.dataconnect.FirebaseDataConnect
+
+  
+    public val actualizarEstadoVehiculo: ActualizarEstadoVehiculoMutation
+  
+    public val crearPerfil: CrearPerfilMutation
+  
+    public val crearReserva: CrearReservaMutation
+  
+    public val enviarSos: EnviarSosMutation
+  
+    public val finalizarReserva: FinalizarReservaMutation
+  
+    public val guardarVehiculo: GuardarVehiculoMutation
+  
+    public val miPerfil: MiPerfilQuery
+  
+    public val miVehiculo: MiVehiculoQuery
+  
+    public val pedidosConductor: PedidosConductorQuery
+  
+    public val registrarPago: RegistrarPagoMutation
+  
+    public val reservaActiva: ReservaActivaQuery
+  
+    public val vehiculosDisponibles: VehiculosDisponiblesQuery
+  
+
+  public companion object {
+    @Suppress("MemberVisibilityCanBePrivate")
+    public val config: com.google.firebase.dataconnect.ConnectorConfig = com.google.firebase.dataconnect.ConnectorConfig(
+      connector = "example",
+      location = "southamerica-west1",
+      serviceId = "conatacoch-db-e357f-service",
+    )
+
+    public fun getInstance(
+      dataConnect: com.google.firebase.dataconnect.FirebaseDataConnect
+    ):ExampleConnector = synchronized(instances) {
+      instances.getOrPut(dataConnect) {
+        ExampleConnectorImpl(dataConnect)
+      }
+    }
+
+    private val instances = java.util.WeakHashMap<com.google.firebase.dataconnect.FirebaseDataConnect, ExampleConnectorImpl>()
+
+    
+  }
+}
+
+public val ExampleConnector.Companion.instance:ExampleConnector
+  get() = getInstance(com.google.firebase.dataconnect.FirebaseDataConnect._fdcGetInstance(
+    config
+  ))
+
+public fun ExampleConnector.Companion.getInstance(
+  settings: com.google.firebase.dataconnect.DataConnectSettings = com.google.firebase.dataconnect.DataConnectSettings()
+):ExampleConnector =
+  getInstance(com.google.firebase.dataconnect.FirebaseDataConnect._fdcGetInstance(config, settings))
+
+public fun ExampleConnector.Companion.getInstance(
+  app: com.google.firebase.FirebaseApp,
+  settings: com.google.firebase.dataconnect.DataConnectSettings = com.google.firebase.dataconnect.DataConnectSettings()
+):ExampleConnector =
+  getInstance(com.google.firebase.dataconnect.FirebaseDataConnect._fdcGetInstance(app, config, settings))
+
+private class ExampleConnectorImpl(
+  override val dataConnect: com.google.firebase.dataconnect.FirebaseDataConnect
+) : ExampleConnector {
+  
+    override val actualizarEstadoVehiculo by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      ActualizarEstadoVehiculoMutationImpl(this)
+    }
+  
+    override val crearPerfil by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      CrearPerfilMutationImpl(this)
+    }
+  
+    override val crearReserva by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      CrearReservaMutationImpl(this)
+    }
+  
+    override val enviarSos by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      EnviarSosMutationImpl(this)
+    }
+  
+    override val finalizarReserva by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      FinalizarReservaMutationImpl(this)
+    }
+  
+    override val guardarVehiculo by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      GuardarVehiculoMutationImpl(this)
+    }
+  
+    override val miPerfil by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      MiPerfilQueryImpl(this)
+    }
+  
+    override val miVehiculo by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      MiVehiculoQueryImpl(this)
+    }
+  
+    override val pedidosConductor by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      PedidosConductorQueryImpl(this)
+    }
+  
+    override val registrarPago by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      RegistrarPagoMutationImpl(this)
+    }
+  
+    override val reservaActiva by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      ReservaActivaQueryImpl(this)
+    }
+  
+    override val vehiculosDisponibles by lazy(LazyThreadSafetyMode.PUBLICATION) {
+      VehiculosDisponiblesQueryImpl(this)
+    }
+  
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun operations(): List<com.google.firebase.dataconnect.generated.GeneratedOperation<ExampleConnector, *, *>> =
+    queries() + mutations()
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun mutations(): List<com.google.firebase.dataconnect.generated.GeneratedMutation<ExampleConnector, *, *>> =
+    listOf(
+      actualizarEstadoVehiculo,
+        crearPerfil,
+        crearReserva,
+        enviarSos,
+        finalizarReserva,
+        guardarVehiculo,
+        registrarPago,
+        
+    )
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun queries(): List<com.google.firebase.dataconnect.generated.GeneratedQuery<ExampleConnector, *, *>> =
+    listOf(
+      miPerfil,
+        miVehiculo,
+        pedidosConductor,
+        reservaActiva,
+        vehiculosDisponibles,
+        
+    )
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun copy(dataConnect: com.google.firebase.dataconnect.FirebaseDataConnect) =
+    ExampleConnectorImpl(dataConnect)
+
+  override fun equals(other: Any?): Boolean =
+    other is ExampleConnectorImpl &&
+    other.dataConnect == dataConnect
+
+  override fun hashCode(): Int =
+    java.util.Objects.hash(
+      "ExampleConnectorImpl",
+      dataConnect,
+    )
+
+  override fun toString(): String =
+    "ExampleConnectorImpl(dataConnect=$dataConnect)"
+}
+
+
+
+private open class ExampleConnectorGeneratedQueryImpl<Data, Variables>(
+  override val connector: ExampleConnector,
+  override val operationName: String,
+  override val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data>,
+  override val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables>,
+) : com.google.firebase.dataconnect.generated.GeneratedQuery<ExampleConnector, Data, Variables> {
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun copy(
+    connector: ExampleConnector,
+    operationName: String,
+    dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data>,
+    variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables>,
+  ) =
+    ExampleConnectorGeneratedQueryImpl(
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun <NewVariables> withVariablesSerializer(
+    variablesSerializer: kotlinx.serialization.SerializationStrategy<NewVariables>
+  ) =
+    ExampleConnectorGeneratedQueryImpl(
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun <NewData> withDataDeserializer(
+    dataDeserializer: kotlinx.serialization.DeserializationStrategy<NewData>
+  ) =
+    ExampleConnectorGeneratedQueryImpl(
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  override fun equals(other: Any?): Boolean =
+    other is ExampleConnectorGeneratedQueryImpl<*,*> &&
+    other.connector == connector &&
+    other.operationName == operationName &&
+    other.dataDeserializer == dataDeserializer &&
+    other.variablesSerializer == variablesSerializer
+
+  override fun hashCode(): Int =
+    java.util.Objects.hash(
+      "ExampleConnectorGeneratedQueryImpl",
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  override fun toString(): String =
+    "ExampleConnectorGeneratedQueryImpl(" +
+    "operationName=$operationName, " +
+    "dataDeserializer=$dataDeserializer, " +
+    "variablesSerializer=$variablesSerializer, " +
+    "connector=$connector)"
+}
+
+private open class ExampleConnectorGeneratedMutationImpl<Data, Variables>(
+  override val connector: ExampleConnector,
+  override val operationName: String,
+  override val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data>,
+  override val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables>,
+) : com.google.firebase.dataconnect.generated.GeneratedMutation<ExampleConnector, Data, Variables> {
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun copy(
+    connector: ExampleConnector,
+    operationName: String,
+    dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data>,
+    variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables>,
+  ) =
+    ExampleConnectorGeneratedMutationImpl(
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun <NewVariables> withVariablesSerializer(
+    variablesSerializer: kotlinx.serialization.SerializationStrategy<NewVariables>
+  ) =
+    ExampleConnectorGeneratedMutationImpl(
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  @com.google.firebase.dataconnect.ExperimentalFirebaseDataConnect
+  override fun <NewData> withDataDeserializer(
+    dataDeserializer: kotlinx.serialization.DeserializationStrategy<NewData>
+  ) =
+    ExampleConnectorGeneratedMutationImpl(
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  override fun equals(other: Any?): Boolean =
+    other is ExampleConnectorGeneratedMutationImpl<*,*> &&
+    other.connector == connector &&
+    other.operationName == operationName &&
+    other.dataDeserializer == dataDeserializer &&
+    other.variablesSerializer == variablesSerializer
+
+  override fun hashCode(): Int =
+    java.util.Objects.hash(
+      "ExampleConnectorGeneratedMutationImpl",
+      connector, operationName, dataDeserializer, variablesSerializer
+    )
+
+  override fun toString(): String =
+    "ExampleConnectorGeneratedMutationImpl(" +
+    "operationName=$operationName, " +
+    "dataDeserializer=$dataDeserializer, " +
+    "variablesSerializer=$variablesSerializer, " +
+    "connector=$connector)"
+}
+
+
+
+private class ActualizarEstadoVehiculoMutationImpl(
+  connector: ExampleConnector
+):
+  ActualizarEstadoVehiculoMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      ActualizarEstadoVehiculoMutation.Data,
+      ActualizarEstadoVehiculoMutation.Variables
+  >(
+    connector,
+    ActualizarEstadoVehiculoMutation.Companion.operationName,
+    ActualizarEstadoVehiculoMutation.Companion.dataDeserializer,
+    ActualizarEstadoVehiculoMutation.Companion.variablesSerializer,
+  )
+
+
+private class CrearPerfilMutationImpl(
+  connector: ExampleConnector
+):
+  CrearPerfilMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      CrearPerfilMutation.Data,
+      CrearPerfilMutation.Variables
+  >(
+    connector,
+    CrearPerfilMutation.Companion.operationName,
+    CrearPerfilMutation.Companion.dataDeserializer,
+    CrearPerfilMutation.Companion.variablesSerializer,
+  )
+
+
+private class CrearReservaMutationImpl(
+  connector: ExampleConnector
+):
+  CrearReservaMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      CrearReservaMutation.Data,
+      CrearReservaMutation.Variables
+  >(
+    connector,
+    CrearReservaMutation.Companion.operationName,
+    CrearReservaMutation.Companion.dataDeserializer,
+    CrearReservaMutation.Companion.variablesSerializer,
+  )
+
+
+private class EnviarSosMutationImpl(
+  connector: ExampleConnector
+):
+  EnviarSosMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      EnviarSosMutation.Data,
+      EnviarSosMutation.Variables
+  >(
+    connector,
+    EnviarSosMutation.Companion.operationName,
+    EnviarSosMutation.Companion.dataDeserializer,
+    EnviarSosMutation.Companion.variablesSerializer,
+  )
+
+
+private class FinalizarReservaMutationImpl(
+  connector: ExampleConnector
+):
+  FinalizarReservaMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      FinalizarReservaMutation.Data,
+      FinalizarReservaMutation.Variables
+  >(
+    connector,
+    FinalizarReservaMutation.Companion.operationName,
+    FinalizarReservaMutation.Companion.dataDeserializer,
+    FinalizarReservaMutation.Companion.variablesSerializer,
+  )
+
+
+private class GuardarVehiculoMutationImpl(
+  connector: ExampleConnector
+):
+  GuardarVehiculoMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      GuardarVehiculoMutation.Data,
+      GuardarVehiculoMutation.Variables
+  >(
+    connector,
+    GuardarVehiculoMutation.Companion.operationName,
+    GuardarVehiculoMutation.Companion.dataDeserializer,
+    GuardarVehiculoMutation.Companion.variablesSerializer,
+  )
+
+
+private class MiPerfilQueryImpl(
+  connector: ExampleConnector
+):
+  MiPerfilQuery,
+  ExampleConnectorGeneratedQueryImpl<
+      MiPerfilQuery.Data,
+      Unit
+  >(
+    connector,
+    MiPerfilQuery.Companion.operationName,
+    MiPerfilQuery.Companion.dataDeserializer,
+    MiPerfilQuery.Companion.variablesSerializer,
+  )
+
+
+private class MiVehiculoQueryImpl(
+  connector: ExampleConnector
+):
+  MiVehiculoQuery,
+  ExampleConnectorGeneratedQueryImpl<
+      MiVehiculoQuery.Data,
+      Unit
+  >(
+    connector,
+    MiVehiculoQuery.Companion.operationName,
+    MiVehiculoQuery.Companion.dataDeserializer,
+    MiVehiculoQuery.Companion.variablesSerializer,
+  )
+
+
+private class PedidosConductorQueryImpl(
+  connector: ExampleConnector
+):
+  PedidosConductorQuery,
+  ExampleConnectorGeneratedQueryImpl<
+      PedidosConductorQuery.Data,
+      PedidosConductorQuery.Variables
+  >(
+    connector,
+    PedidosConductorQuery.Companion.operationName,
+    PedidosConductorQuery.Companion.dataDeserializer,
+    PedidosConductorQuery.Companion.variablesSerializer,
+  )
+
+
+private class RegistrarPagoMutationImpl(
+  connector: ExampleConnector
+):
+  RegistrarPagoMutation,
+  ExampleConnectorGeneratedMutationImpl<
+      RegistrarPagoMutation.Data,
+      RegistrarPagoMutation.Variables
+  >(
+    connector,
+    RegistrarPagoMutation.Companion.operationName,
+    RegistrarPagoMutation.Companion.dataDeserializer,
+    RegistrarPagoMutation.Companion.variablesSerializer,
+  )
+
+
+private class ReservaActivaQueryImpl(
+  connector: ExampleConnector
+):
+  ReservaActivaQuery,
+  ExampleConnectorGeneratedQueryImpl<
+      ReservaActivaQuery.Data,
+      Unit
+  >(
+    connector,
+    ReservaActivaQuery.Companion.operationName,
+    ReservaActivaQuery.Companion.dataDeserializer,
+    ReservaActivaQuery.Companion.variablesSerializer,
+  )
+
+
+private class VehiculosDisponiblesQueryImpl(
+  connector: ExampleConnector
+):
+  VehiculosDisponiblesQuery,
+  ExampleConnectorGeneratedQueryImpl<
+      VehiculosDisponiblesQuery.Data,
+      VehiculosDisponiblesQuery.Variables
+  >(
+    connector,
+    VehiculosDisponiblesQuery.Companion.operationName,
+    VehiculosDisponiblesQuery.Companion.dataDeserializer,
+    VehiculosDisponiblesQuery.Companion.variablesSerializer,
+  )
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\ExampleConnectorEnums.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\ExampleConnectorKeys.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+  @kotlinx.serialization.Serializable
+  public data class AlertaSosKey(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+  ) {
+    
+    
+  }
+
+  @kotlinx.serialization.Serializable
+  public data class PagoKey(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+  ) {
+    
+    
+  }
+
+  @kotlinx.serialization.Serializable
+  public data class PerfilKey(
+  
+    val id: String,
+  
+  ) {
+    
+    
+  }
+
+  @kotlinx.serialization.Serializable
+  public data class ReservaKey(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+  ) {
+    
+    
+  }
+
+  @kotlinx.serialization.Serializable
+  public data class VehiculoKey(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+  ) {
+    
+    
+  }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\FinalizarReservaMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface FinalizarReservaMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      FinalizarReservaMutation.Data,
+      FinalizarReservaMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val reservaId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val vehiculoId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val asientos: Int,
+  
+  ) {
+    
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val reserva_update: ReservaKey?,
+  
+    val vehiculo_update: VehiculoKey?,
+  
+  ) {
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "FinalizarReserva"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun FinalizarReservaMutation.ref(
+  
+    reservaId: java.util.UUID,vehiculoId: java.util.UUID,asientos: Int,
+
+  
+  
+): com.google.firebase.dataconnect.MutationRef<
+    FinalizarReservaMutation.Data,
+    FinalizarReservaMutation.Variables
+  > =
+  ref(
+    
+      FinalizarReservaMutation.Variables(
+        reservaId=reservaId,vehiculoId=vehiculoId,asientos=asientos,
+  
+      )
+    
+  )
+
+public suspend fun FinalizarReservaMutation.execute(
+
+  
+    
+      reservaId: java.util.UUID,vehiculoId: java.util.UUID,asientos: Int,
+
+  
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    FinalizarReservaMutation.Data,
+    FinalizarReservaMutation.Variables
+  > =
+  ref(
+    
+      reservaId=reservaId,vehiculoId=vehiculoId,asientos=asientos,
+  
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\GuardarVehiculoMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface GuardarVehiculoMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      GuardarVehiculoMutation.Data,
+      GuardarVehiculoMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val patente: String,
+  
+    val modelo: String,
+  
+    val capacidad: Int,
+  
+  ) {
+    
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val vehiculo_insert: VehiculoKey,
+  
+  ) {
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "GuardarVehiculo"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun GuardarVehiculoMutation.ref(
+  
+    patente: String,modelo: String,capacidad: Int,
+
+  
+  
+): com.google.firebase.dataconnect.MutationRef<
+    GuardarVehiculoMutation.Data,
+    GuardarVehiculoMutation.Variables
+  > =
+  ref(
+    
+      GuardarVehiculoMutation.Variables(
+        patente=patente,modelo=modelo,capacidad=capacidad,
+  
+      )
+    
+  )
+
+public suspend fun GuardarVehiculoMutation.execute(
+
+  
+    
+      patente: String,modelo: String,capacidad: Int,
+
+  
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    GuardarVehiculoMutation.Data,
+    GuardarVehiculoMutation.Variables
+  > =
+  ref(
+    
+      patente=patente,modelo=modelo,capacidad=capacidad,
+  
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\MiPerfilQuery.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+import kotlinx.coroutines.flow.filterNotNull as _flow_filterNotNull
+import kotlinx.coroutines.flow.map as _flow_map
+
+
+public interface MiPerfilQuery :
+    com.google.firebase.dataconnect.generated.GeneratedQuery<
+      ExampleConnector,
+      MiPerfilQuery.Data,
+      Unit
+    >
+{
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val perfil: Perfil?,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Perfil(
+  
+    val id: String,
+  
+    val nombre: String,
+  
+    val email: String,
+  
+    val rol: String,
+  
+    val estadoValidacion: String?,
+  
+    val motivoRechazo: String?,
+  
+  ) {
+    
+    
+  }
+      
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "MiPerfil"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Unit> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun MiPerfilQuery.ref(
+  
+): com.google.firebase.dataconnect.QueryRef<
+    MiPerfilQuery.Data,
+    Unit
+  > =
+  ref(
+    
+      Unit
+    
+  )
+
+public suspend fun MiPerfilQuery.execute(
+
+  
+
+  ): com.google.firebase.dataconnect.QueryResult<
+    MiPerfilQuery.Data,
+    Unit
+  > =
+  ref(
+    
+  ).execute()
+
+
+  public fun MiPerfilQuery.flow(
+    
+    ): kotlinx.coroutines.flow.Flow<MiPerfilQuery.Data> =
+    ref(
+        
+      ).subscribe()
+      .flow
+      ._flow_map { querySubscriptionResult -> querySubscriptionResult.result.getOrNull() }
+      ._flow_filterNotNull()
+      ._flow_map { it.data }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\MiVehiculoQuery.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+import kotlinx.coroutines.flow.filterNotNull as _flow_filterNotNull
+import kotlinx.coroutines.flow.map as _flow_map
+
+
+public interface MiVehiculoQuery :
+    com.google.firebase.dataconnect.generated.GeneratedQuery<
+      ExampleConnector,
+      MiVehiculoQuery.Data,
+      Unit
+    >
+{
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val vehiculos: List<VehiculosItem>,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class VehiculosItem(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val patente: String,
+  
+    val modelo: String,
+  
+    val capacidad: Int,
+  
+    val cuposLibres: Int,
+  
+    val maletero: Boolean,
+  
+    val enLinea: Boolean,
+  
+    val lat: Double?,
+  
+    val lon: Double?,
+  
+  ) {
+    
+    
+  }
+      
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "MiVehiculo"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Unit> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun MiVehiculoQuery.ref(
+  
+): com.google.firebase.dataconnect.QueryRef<
+    MiVehiculoQuery.Data,
+    Unit
+  > =
+  ref(
+    
+      Unit
+    
+  )
+
+public suspend fun MiVehiculoQuery.execute(
+
+  
+
+  ): com.google.firebase.dataconnect.QueryResult<
+    MiVehiculoQuery.Data,
+    Unit
+  > =
+  ref(
+    
+  ).execute()
+
+
+  public fun MiVehiculoQuery.flow(
+    
+    ): kotlinx.coroutines.flow.Flow<MiVehiculoQuery.Data> =
+    ref(
+        
+      ).subscribe()
+      .flow
+      ._flow_map { querySubscriptionResult -> querySubscriptionResult.result.getOrNull() }
+      ._flow_filterNotNull()
+      ._flow_map { it.data }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\PedidosConductorQuery.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+import kotlinx.coroutines.flow.filterNotNull as _flow_filterNotNull
+import kotlinx.coroutines.flow.map as _flow_map
+
+
+public interface PedidosConductorQuery :
+    com.google.firebase.dataconnect.generated.GeneratedQuery<
+      ExampleConnector,
+      PedidosConductorQuery.Data,
+      PedidosConductorQuery.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val vehiculoId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+  ) {
+    
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val reservas: List<ReservasItem>,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class ReservasItem(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val estado: String,
+  
+    val asientos: Int,
+  
+    val destino: String,
+  
+    val monto: Int,
+  
+    val pagada: Boolean,
+  
+    val origenLat: Double?,
+  
+    val origenLon: Double?,
+  
+    val pasajero: Pasajero,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Pasajero(
+  
+    val nombre: String,
+  
+  ) {
+    
+    
+  }
+      
+    
+    
+  }
+      
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "PedidosConductor"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun PedidosConductorQuery.ref(
+  
+    vehiculoId: java.util.UUID,
+
+  
+  
+): com.google.firebase.dataconnect.QueryRef<
+    PedidosConductorQuery.Data,
+    PedidosConductorQuery.Variables
+  > =
+  ref(
+    
+      PedidosConductorQuery.Variables(
+        vehiculoId=vehiculoId,
+  
+      )
+    
+  )
+
+public suspend fun PedidosConductorQuery.execute(
+
+  
+    
+      vehiculoId: java.util.UUID,
+
+  
+
+  ): com.google.firebase.dataconnect.QueryResult<
+    PedidosConductorQuery.Data,
+    PedidosConductorQuery.Variables
+  > =
+  ref(
+    
+      vehiculoId=vehiculoId,
+  
+    
+  ).execute()
+
+
+  public fun PedidosConductorQuery.flow(
+    
+      vehiculoId: java.util.UUID,
+
+  
+    
+    ): kotlinx.coroutines.flow.Flow<PedidosConductorQuery.Data> =
+    ref(
+        
+          vehiculoId=vehiculoId,
+  
+        
+      ).subscribe()
+      .flow
+      ._flow_map { querySubscriptionResult -> querySubscriptionResult.result.getOrNull() }
+      ._flow_filterNotNull()
+      ._flow_map { it.data }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\RegistrarPagoMutation.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+
+public interface RegistrarPagoMutation :
+    com.google.firebase.dataconnect.generated.GeneratedMutation<
+      ExampleConnector,
+      RegistrarPagoMutation.Data,
+      RegistrarPagoMutation.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val reservaId: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val medio: String,
+  
+    val token: String,
+  
+    val comprobante: String,
+  
+    val monto: Int,
+  
+  ) {
+    
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val pago_insert: PagoKey,
+  
+    val reserva_update: ReservaKey?,
+  
+  ) {
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "RegistrarPago"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun RegistrarPagoMutation.ref(
+  
+    reservaId: java.util.UUID,medio: String,token: String,comprobante: String,monto: Int,
+
+  
+  
+): com.google.firebase.dataconnect.MutationRef<
+    RegistrarPagoMutation.Data,
+    RegistrarPagoMutation.Variables
+  > =
+  ref(
+    
+      RegistrarPagoMutation.Variables(
+        reservaId=reservaId,medio=medio,token=token,comprobante=comprobante,monto=monto,
+  
+      )
+    
+  )
+
+public suspend fun RegistrarPagoMutation.execute(
+
+  
+    
+      reservaId: java.util.UUID,medio: String,token: String,comprobante: String,monto: Int,
+
+  
+
+  ): com.google.firebase.dataconnect.MutationResult<
+    RegistrarPagoMutation.Data,
+    RegistrarPagoMutation.Variables
+  > =
+  ref(
+    
+      reservaId=reservaId,medio=medio,token=token,comprobante=comprobante,monto=monto,
+  
+    
+  ).execute()
+
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\ReservaActivaQuery.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+import kotlinx.coroutines.flow.filterNotNull as _flow_filterNotNull
+import kotlinx.coroutines.flow.map as _flow_map
+
+
+public interface ReservaActivaQuery :
+    com.google.firebase.dataconnect.generated.GeneratedQuery<
+      ExampleConnector,
+      ReservaActivaQuery.Data,
+      Unit
+    >
+{
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val reservas: List<ReservasItem>,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class ReservasItem(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val estado: String,
+  
+    val asientos: Int,
+  
+    val destino: String,
+  
+    val monto: Int,
+  
+    val pagada: Boolean,
+  
+    val origenLat: Double?,
+  
+    val origenLon: Double?,
+  
+    val vehiculo: Vehiculo,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Vehiculo(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val patente: String,
+  
+    val modelo: String,
+  
+    val lat: Double?,
+  
+    val lon: Double?,
+  
+    val conductor: Conductor,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Conductor(
+  
+    val nombre: String,
+  
+  ) {
+    
+    
+  }
+      
+    
+    
+  }
+      
+    
+    
+  }
+      
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "ReservaActiva"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Unit> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun ReservaActivaQuery.ref(
+  
+): com.google.firebase.dataconnect.QueryRef<
+    ReservaActivaQuery.Data,
+    Unit
+  > =
+  ref(
+    
+      Unit
+    
+  )
+
+public suspend fun ReservaActivaQuery.execute(
+
+  
+
+  ): com.google.firebase.dataconnect.QueryResult<
+    ReservaActivaQuery.Data,
+    Unit
+  > =
+  ref(
+    
+  ).execute()
+
+
+  public fun ReservaActivaQuery.flow(
+    
+    ): kotlinx.coroutines.flow.Flow<ReservaActivaQuery.Data> =
+    ref(
+        
+      ).subscribe()
+      .flow
+      ._flow_map { querySubscriptionResult -> querySubscriptionResult.result.getOrNull() }
+      ._flow_filterNotNull()
+      ._flow_map { it.data }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\java\cl\example\conatacoch\dataconnect\VehiculosDisponiblesQuery.kt ====================
+
+@file:Suppress(
+  "KotlinRedundantDiagnosticSuppress",
+  "PropertyName",
+  "MayBeConstant",
+  "RedundantVisibilityModifier",
+  "RedundantCompanionReference",
+  "RemoveEmptyClassBody",
+  "SpellCheckingInspection",
+  "unused",
+)
+
+package cl.example.conatacoch.dataconnect
+
+
+import kotlinx.coroutines.flow.filterNotNull as _flow_filterNotNull
+import kotlinx.coroutines.flow.map as _flow_map
+
+
+public interface VehiculosDisponiblesQuery :
+    com.google.firebase.dataconnect.generated.GeneratedQuery<
+      ExampleConnector,
+      VehiculosDisponiblesQuery.Data,
+      VehiculosDisponiblesQuery.Variables
+    >
+{
+  
+    @kotlinx.serialization.Serializable
+  public data class Variables(
+  
+    val asientos: Int,
+  
+  ) {
+    
+    
+  }
+  
+
+  
+    @kotlinx.serialization.Serializable
+  public data class Data(
+  
+    val vehiculos: List<VehiculosItem>,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class VehiculosItem(
+  
+    val id: @kotlinx.serialization.Serializable(with = com.google.firebase.dataconnect.serializers.UUIDSerializer::class) java.util.UUID,
+  
+    val patente: String,
+  
+    val modelo: String,
+  
+    val cuposLibres: Int,
+  
+    val maletero: Boolean,
+  
+    val lat: Double?,
+  
+    val lon: Double?,
+  
+    val conductor: Conductor,
+  
+  ) {
+    
+      
+        @kotlinx.serialization.Serializable
+  public data class Conductor(
+  
+    val id: String,
+  
+    val nombre: String,
+  
+  ) {
+    
+    
+  }
+      
+    
+    
+  }
+      
+    
+    
+  }
+  
+
+  public companion object {
+    public val operationName: String = "VehiculosDisponibles"
+
+    public val dataDeserializer: kotlinx.serialization.DeserializationStrategy<Data> =
+      kotlinx.serialization.serializer()
+
+    public val variablesSerializer: kotlinx.serialization.SerializationStrategy<Variables> =
+      kotlinx.serialization.serializer()
+  }
+}
+
+public fun VehiculosDisponiblesQuery.ref(
+  
+    asientos: Int,
+
+  
+  
+): com.google.firebase.dataconnect.QueryRef<
+    VehiculosDisponiblesQuery.Data,
+    VehiculosDisponiblesQuery.Variables
+  > =
+  ref(
+    
+      VehiculosDisponiblesQuery.Variables(
+        asientos=asientos,
+  
+      )
+    
+  )
+
+public suspend fun VehiculosDisponiblesQuery.execute(
+
+  
+    
+      asientos: Int,
+
+  
+
+  ): com.google.firebase.dataconnect.QueryResult<
+    VehiculosDisponiblesQuery.Data,
+    VehiculosDisponiblesQuery.Variables
+  > =
+  ref(
+    
+      asientos=asientos,
+  
+    
+  ).execute()
+
+
+  public fun VehiculosDisponiblesQuery.flow(
+    
+      asientos: Int,
+
+  
+    
+    ): kotlinx.coroutines.flow.Flow<VehiculosDisponiblesQuery.Data> =
+    ref(
+        
+          asientos=asientos,
+  
+        
+      ).subscribe()
+      .flow
+      ._flow_map { querySubscriptionResult -> querySubscriptionResult.result.getOrNull() }
+      ._flow_filterNotNull()
+      ._flow_map { it.data }
+
+
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\res\layout\activity_conductor.xml ====================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvTituloConductor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Panel Conductor"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnSalirConductor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Salir" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvAvisoConductor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Cargando perfil..."
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnGestionarVehiculo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="VehÃ­culo y documentos" />
+
+        <LinearLayout
+            android:id="@+id/llPanelCupos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvInfoVehiculo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tu ubicaciÃ³n en vivo"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnCentrarConductor"
+                        style="?attr/borderlessButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Centrar"
+                        android:textAllCaps="false" />
+                </LinearLayout>
+
+                <org.osmdroid.views.MapView
+                    android:id="@+id/mapConductor"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tvEstadoLinea"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Fuera de lÃ­nea"
+                    android:textSize="18sp" />
+
+                <Switch
+                    android:id="@+id/swEnLinea"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cupos libres"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
+
+                <Button
+                    android:id="@+id/btnMenos"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:text="âˆ’"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:id="@+id/tvCupos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="32dp"
+                    android:text="0"
+                    android:textSize="52sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnMas"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:text="+"
+                    android:textSize="26sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Maletero disponible"
+                    android:textSize="16sp" />
+
+                <Switch
+                    android:id="@+id/swMaletero"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Pedidos activos"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/llPedidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvErrorConductor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/brand_rojo"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\res\layout\activity_conductor_setup.xml ====================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="VehÃ­culo y Documentos"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnVolverConductor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Volver" />
+        </LinearLayout>
+
+        <!-- SecciÃ³n 1: Datos del vehÃ­culo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="1. Datos del vehÃ­culo"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etPatente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="Patente (ej: ABCD12)"
+            android:inputType="textCapCharacters"
+            android:minHeight="48dp"
+            android:singleLine="true" />
+
+        <EditText
+            android:id="@+id/etModelo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="Marca y modelo (ej: Toyota Yaris)"
+            android:inputType="textCapWords"
+            android:minHeight="48dp"
+            android:singleLine="true" />
+
+        <EditText
+            android:id="@+id/etCapacidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Capacidad de pasajeros (ej: 4)"
+            android:inputType="number"
+            android:minHeight="48dp"
+            android:text="4" />
+
+        <Button
+            android:id="@+id/btnGuardarVehiculo"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Guardar vehÃ­culo" />
+
+        <TextView
+            android:id="@+id/tvEstadoVehiculo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:textSize="14sp" />
+
+        <!-- SecciÃ³n 2: DocumentaciÃ³n -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="2. Subir documentaciÃ³n"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tipo de documento"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/spTipoDocumento"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnElegirArchivo"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Seleccionar foto o PDF" />
+
+        <TextView
+            android:id="@+id/tvArchivoSeleccionado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="10dp"
+            android:text="NingÃºn archivo seleccionado"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnSubirDocumento"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Subir documento" />
+
+        <TextView
+            android:id="@+id/tvEstadoDocumento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvDocsSubidos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\res\layout\activity_main.xml ====================
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="Conatacoch"
+        android:textSize="32sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="Tu colectivo, mÃ¡s cerca"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:hint="Correo"
+        android:inputType="textEmailAddress"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:hint="ContraseÃ±a"
+        android:inputType="textPassword"
+        android:minHeight="48dp" />
+
+    <TextView
+        android:id="@+id/tvEstado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btnIngresar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Ingresar"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnIrRegistro"
+        style="?attr/borderlessButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Â¿No tienes cuenta? RegÃ­strate" />
+
+</LinearLayout>
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\res\layout\activity_pasajero.xml ====================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Conatacoch Â· Pasajero"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnSalirPasajero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Salir" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Mapa en tiempo real"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnCentrarPasajero"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Centrar"
+                    android:textAllCaps="false" />
+            </LinearLayout>
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/mapPasajero"
+                android:layout_width="match_parent"
+                android:layout_height="230dp" />
+        </LinearLayout>
+        <!-- Vista cuando hay un viaje activo -->
+        <LinearLayout
+            android:id="@+id/llViajeActivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/brand_blanco"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Viaje en curso"
+                android:textColor="@color/brand_negro"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvViajeDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btnPagarWebpay"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Pagar con Webpay"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvInfoPago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnSosPasajero"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/brand_rojo"
+                android:text="ALERTA SOS"
+                android:textColor="@color/brand_blanco"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+
+        <!-- Vista para buscar colectivos -->
+        <LinearLayout
+            android:id="@+id/llBuscarViaje"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Â¿CuÃ¡ntos asientos necesitas?"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgAsientos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="8dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rb1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="1" />
+
+                <RadioButton
+                    android:id="@+id/rb2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="2" />
+
+                <RadioButton
+                    android:id="@+id/rb3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="3" />
+
+                <RadioButton
+                    android:id="@+id/rb4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="4" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/etDestino"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:hint="Escribe tu destino"
+                android:minHeight="48dp"
+                android:singleLine="true" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="VehÃ­culos disponibles"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/llDisponibles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvErrorPasajero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/brand_rojo"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvComprobante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/brand_verde"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
+
+==================== C:\Users\howl\Downloads\ConatacochViews-mejorado-completo (1)\ConatacochViews3\app\src\main\res\layout\activity_registro.xml ====================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Crear cuenta"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etRegNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Nombre completo"
+            android:inputType="textPersonName"
+            android:minHeight="48dp" />
+
+        <EditText
+            android:id="@+id/etRegEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Correo"
+            android:inputType="textEmailAddress"
+            android:minHeight="48dp" />
+
+        <EditText
+            android:id="@+id/etRegPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="ContraseÃ±a (mÃ­nimo 10 caracteres)"
+            android:inputType="textPassword"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tipo de cuenta"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgRol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbPasajero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Pasajero" />
+
+            <RadioButton
+                android:id="@+id/rbConductor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="Conductor" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvRegEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnRegistrar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Registrarse"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnVolverLogin"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Ya tengo cuenta, volver al login" />
+
+    </LinearLayout>
+</ScrollView>
+

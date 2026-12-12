@@ -1,0 +1,13 @@
+<resources>
+    <style name="Base.Theme.ConatacochViews" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_amarillo</item>
+        <item name="colorOnPrimary">@color/brand_negro</item>
+        <item name="colorSecondary">@color/brand_negro</item>
+        <item name="colorOnSecondary">@color/brand_blanco</item>
+        <item name="android:colorBackground">#121212</item>
+        <item name="android:statusBarColor">@color/brand_amarillo</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.ConatacochViews" parent="Base.Theme.ConatacochViews" />
+</resources>
